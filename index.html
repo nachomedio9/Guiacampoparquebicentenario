@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía de campo del Parque del Bicentenario.">
+  <title>Guía de campo — Parque del Bicentenario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="reader-bar">
+    <div class="reader-brand"><b>GUÍA DE CAMPO</b><span>PARQUE DEL BICENTENARIO</span></div>
+    <button class="contents-button" id="openIndex" type="button">CONTENIDO</button>
+  </header>
+  <main class="magazine-stage">
+    <div class="loading-banner" id="loadingBanner" hidden>Cargando fotografías reales…</div>
+    <section class="book-shell" id="bookShell" aria-live="polite">
+      <div class="book" id="book"></div>
+      <div class="flip-layer" id="flipLayer" aria-hidden="true"></div>
+      <div class="html-spiral" id="spiral" aria-hidden="true"></div>
+    </section>
+    <nav class="reader-controls" aria-label="Navegación de la guía">
+      <button class="page-button" id="prevPage" type="button" aria-label="Página anterior">‹</button>
+      <div class="page-status"><b id="spreadTitle">Portada</b><span id="pageCounter">1 / 1</span></div>
+      <button class="page-button" id="nextPage" type="button" aria-label="Página siguiente">›</button>
+    </nav>
+  </main>
+  <aside class="drawer" id="indexDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><small>GUÍA DE CAMPO</small><h2>CONTENIDO</h2></div><button id="closeIndex" type="button" aria-label="Cerrar">×</button></div>
+    <nav id="spreadIndex"></nav>
+    <div class="conservation-legend">
+      <b>ESTADO DE CONSERVACIÓN</b>
+      <p><span>LC</span> Preocupación menor · <span>NT</span> Casi amenazada · <span>VU</span> Vulnerable · <span>EN</span> En peligro · <span>CR</span> En peligro crítico · <span>DD</span> Datos insuficientes · <span>NE</span> No evaluada</p>
+    </div>
+    <p class="drawer-note">Las páginas de mapa y sectores se mantienen como ejemplos hasta incorporar el relevamiento definitivo.</p>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <template id="speciesCardTemplate">
+    <article class="species-card">
+      <header class="species-heading">
+        <span class="category-glyph" aria-hidden="true"></span>
+        <div class="species-name"><h3></h3><p class="scientific"></p></div>
+      </header>
+      <span class="conservation-mark">—</span>
+      <div class="species-content">
+        <div class="species-copy">
+          <section><b>DESCRIPCIÓN</b><p class="species-description"></p></section>
+          <section><b>HÁBITAT</b><p class="habitat"></p></section>
+          <span class="origin-tag" hidden></span>
+          <div class="species-actions">
+            <button class="sound-button" type="button" hidden><span aria-hidden="true">▶</span> ESCUCHAR</button>
+          </div>
+          <p class="taxon-note" hidden></p>
+        </div>
+        <div class="species-photo-wrap"><img class="species-photo" alt="" loading="lazy"><span>FOTO REAL</span></div>
+      </div>
+      <audio preload="none"></audio>
+    </article>
+  </template>
+  <script src="species-data.js"></script>
+  <script src="conservation-data.js"></script>
+  <script src="conservation-overrides.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+(() => {
+  "use strict";
+
+  const config = window.GUIDE_CONFIG;
+  const species = [...window.SPECIES].sort((a, b) => {
+    const category = config.categoryOrder.indexOf(a.category) - config.categoryOrder.indexOf(b.category);
+    return category || a.common.localeCompare(b.common, "es", { sensitivity: "base" });
+  });
+
+  const book = document.querySelector("#book");
+  const shell = document.querySelector("#bookShell");
+  const spiral = document.querySelector("#spiral");
+  const flipLayer = document.querySelector("#flipLayer");
+  const prevButton = document.querySelector("#prevPage");
+  const nextButton = document.querySelector("#nextPage");
+  const counter = document.querySelector("#pageCounter");
+  const spreadTitle = document.querySelector("#spreadTitle");
+  const loadingBanner = document.querySelector("#loadingBanner");
+  const cardTemplate = document.querySelector("#speciesCardTemplate");
+  const drawer = document.querySelector("#indexDrawer");
+  const scrim = document.querySelector("#scrim");
+
+  const icons = {
+    amphibians: `<svg viewBox="0 0 64 64"><path fill="currentColor" d="M13 34c-5-8 3-17 12-15 3-8 12-8 15 0 9-2 17 7 12 15 7 5 5 14-4 14H17c-9 0-11-9-4-14Zm8-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm22 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM22 39h20c-4-7-16-7-20 0Z"/></svg>`,
+    reptiles: `<svg viewBox="0 0 64 64"><path fill="currentColor" d="M8 37c9-1 15-7 23-12 9-6 18-7 25-3-6 2-8 6-5 10-4 2-9 3-15 3l7 8-4 3-9-10-7 3-2 10-5-1 1-10-9 4v-5Z"/></svg>`,
+    mammals: `<svg viewBox="0 0 64 64"><path fill="currentColor" d="M13 24 9 9l13 8c7-4 13-4 20 0l13-8-4 15c8 11 3 27-11 31H24C10 51 5 35 13 24Zm13 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-10 9h8l-4 5-4-5Z"/></svg>`,
+    birds: `<svg viewBox="0 0 64 64"><path fill="currentColor" d="M6 42c13-1 15-14 28-21 10-5 18-1 24 3l-13 4c-2 14-12 22-27 21L9 56l-3-3 8-7-8-4Zm34-18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>`,
+    flora: `<svg viewBox="0 0 64 64"><path fill="currentColor" d="M30 56V33C16 31 10 19 13 7c11 0 19 6 21 15C38 10 48 5 58 8c1 15-8 25-23 26v22h-5Zm0-28C27 19 22 14 16 12c1 8 6 14 14 16Zm7 1c9-2 14-8 16-16-7 2-13 7-16 16Z"/></svg>`
+  };
+
+  const spreads = [];
+  let currentSpread = 0;
+  let pageNumber = 5;
+  let touchStartX = null;
+
+  function addApproved(title, slug, src, cover = false, cleanHeader = false) {
+    const element = document.createElement("article");
+    element.className = cover ? "approved-cover" : "approved-spread";
+    if (cleanHeader) {
+      element.classList.add("clean-approved-header");
+      element.dataset.header = "GUÍA DE CAMPO — PARQUE DEL BICENTENARIO";
+    }
+    element.innerHTML = `<img src="${src}" alt="${title}">`;
+    spreads.push({ title, slug, kind: cover ? "cover" : "approved", element });
+  }
+
+  function addApprovedCrop(title, slug, src, crop, cleanHeader = false) {
+    const element = document.createElement("article");
+    element.className = `approved-spread approved-crop crop-${crop}`;
+    if (cleanHeader) {
+      element.classList.add("clean-approved-header");
+      element.dataset.header = "GUÍA DE CAMPO — PARQUE DEL BICENTENARIO";
+    }
+    element.innerHTML = `<div class="crop-window"><img src="${src}" alt="${title}"></div>`;
+    spreads.push({ title, slug, kind: "approved", element });
+  }
+
+  function page(side, categoryKey) {
+    const element = document.createElement("section");
+    element.className = `guide-page ${side}`;
+    element.style.setProperty("--category", config.categories[categoryKey].color);
+    element.innerHTML = `<div class="page-top"><b>GUÍA DE CAMPO — PARQUE DEL BICENTENARIO</b><i aria-hidden="true"></i></div><div class="page-content"></div><span class="page-number">${String(pageNumber++).padStart(2, "0")}</span>`;
+    return element;
+  }
+
+  function compactDescription(item) {
+    if (item.description && !item.description.startsWith("Ficha inicial")) return item.description;
+    if (item.category === "flora") return "Árbol incluido en el relevamiento preliminar del parque.";
+    if (item.category === "birds") return "Ave incluida en el listado preliminar de observación del parque.";
+    if (item.category === "mammals") return "Mamífero registrado para la guía; comportamiento local a validar.";
+    if (item.category === "reptiles") return "Reptil del listado preliminar; identificación y presencia a validar.";
+    return "Anfibio del listado preliminar; rasgos y registros locales a validar.";
+  }
+
+  function compactHabitat(item) {
+    return item.habitat || config.categories[item.category].habitat;
+  }
+
+  function createSpeciesCard(item) {
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+    const category = config.categories[item.category];
+    card.style.setProperty("--category", category.color);
+    card.dataset.query = item.taxonQuery;
+    card.dataset.category = item.category;
+    if (item.common.length > 24) card.classList.add("long-name");
+    if (item.common.length > 32) card.classList.add("very-long-name");
+    card.querySelector(".category-glyph").innerHTML = icons[item.category];
+    card.querySelector("h3").textContent = item.common;
+    card.querySelector(".scientific").textContent = item.scientific;
+    const conservation = window.CONSERVATION_STATUS?.[item.scientific] || { status: "NE", authority: "Sin evaluación global recuperada" };
+    const conservationMark = card.querySelector(".conservation-mark");
+    conservationMark.textContent = conservation.status || "NE";
+    conservationMark.classList.add(`status-${(conservation.status || "NE").toLowerCase()}`);
+    conservationMark.title = `${conservation.status || "NE"} · ${conservation.authority || "IUCN"}`;
+    card.dataset.conservationUrl = conservation.url || "";
+    card.querySelector(".species-description").textContent = compactDescription(item);
+    card.querySelector(".habitat").textContent = compactHabitat(item);
+    const photo = card.querySelector(".species-photo");
+    photo.alt = item.common;
+    photo.src = placeholderSvg(item.category, item.common);
+    const origin = card.querySelector(".origin-tag");
+    if (item.origin === "introduced") {
+      origin.hidden = false;
+      origin.textContent = item.category === "flora" ? "NO NATIVA" : "INTRODUCIDA";
+    }
+    const note = card.querySelector(".taxon-note");
+    if (item.taxonNote) { note.hidden = false; note.textContent = item.taxonNote; }
+    const soundButton = card.querySelector(".sound-button");
+    if (item.category === "reptiles" || item.category === "flora") soundButton.remove();
+    else soundButton.addEventListener("click", () => toggleSound(card));
+    return card;
+  }
+
+  function placeholderSvg(categoryKey, name) {
+    const color = config.categories[categoryKey].color.replace("#", "%23");
+    const text = encodeURIComponent(name);
+    return `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 220'><rect width='320' height='220' fill='%23dce9dd'/><rect x='8' y='8' width='304' height='204' rx='10' fill='none' stroke='${color}' stroke-width='4'/><text x='160' y='104' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='${color}'>${text}</text><text x='160' y='132' text-anchor='middle' font-family='Arial' font-size='13' fill='%23405b46'>Cargando fotografía…</text></svg>`;
+  }
+
+  function speciesPage(side, categoryKey, items) {
+    const result = page(side, categoryKey);
+    const content = result.querySelector(".page-content");
+    content.className = "page-content species-list";
+    items.forEach(item => content.append(createSpeciesCard(item)));
+    return result;
+  }
+
+  function categoryOpener(categoryKey, firstItem) {
+    const category = config.categories[categoryKey];
+    const result = page("pending", categoryKey);
+    result.classList.add("category-opener-page");
+    result.querySelector(".page-content").innerHTML = `<div class="category-photo"><img class="category-hero" data-query="${firstItem.taxonQuery}" src="${placeholderSvg(categoryKey, category.label)}" alt="${category.label}"></div><div class="category-ribbon">${icons[categoryKey]}<strong>${category.label}</strong></div><div class="category-circles" aria-hidden="true"><i></i><i></i><i></i></div>`;
+    return result;
+  }
+
+  function buildCategorySpreads() {
+    const pages = [];
+    config.categoryOrder.forEach(categoryKey => {
+      const category = config.categories[categoryKey];
+      const group = species.filter(item => item.category === categoryKey);
+      pages.push({ element: categoryOpener(categoryKey, group[0]), title: category.label, slug: categoryKey, cover: true });
+      for (let cursor = 0; cursor < group.length; cursor += 2) {
+        pages.push({ element: speciesPage("pending", categoryKey, group.slice(cursor, cursor + 2)), title: category.label, slug: `${categoryKey}-${cursor}`, cover: false });
+      }
+    });
+
+    for (let index = 0; index < pages.length; index += 2) {
+      const left = pages[index];
+      const right = pages[index + 1];
+      left.element.classList.remove("pending", "right");
+      left.element.classList.add("left");
+      if (!right) throw new Error("La secuencia de categorías debe terminar en un pliego completo.");
+      right.element.classList.remove("pending", "left");
+      right.element.classList.add("right");
+      const element = document.createElement("article");
+      element.className = "dynamic-spread";
+      element.append(left.element, right.element);
+      const primary = left.cover ? left : (right.cover ? right : left);
+      spreads.push({ title: primary.title, slug: primary.slug, kind: "dynamic", element });
+    }
+  }
+
+  function buildBook() {
+    addApproved("Portada", "portada", "assets/paginas/01_portada.png", true);
+    addApproved("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", false, true);
+    addApproved("Introducción y ubicación", "introduccion", "assets/paginas/03_introduccion_ubicacion.png", false, true);
+    addApproved("Mapa y rutas ilustrativas", "mapa", "assets/paginas/04_mapa_rutas.png");
+    addApproved("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png");
+    buildCategorySpreads();
+    addApprovedCrop("Registro de campo", "registro", "assets/paginas/99_registro_fuentes_contratapa.png", "top", true);
+    addApprovedCrop("Fuentes y contratapa", "creditos", "assets/paginas/99_registro_fuentes_contratapa.png", "bottom");
+    spiral.replaceChildren(...Array.from({ length: 12 }, () => document.createElement("i")));
+    buildIndex();
+    render();
+  }
+
+  function buildIndex() {
+    const nav = document.querySelector("#spreadIndex");
+    nav.replaceChildren();
+    const seen = new Set();
+    spreads.forEach((spread, index) => {
+      if (seen.has(spread.title)) return;
+      seen.add(spread.title);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.innerHTML = `<span>${spread.title}</span><b>${String(index + 1).padStart(2, "0")}</b>`;
+      button.addEventListener("click", () => { closeDrawer(); goTo(index); });
+      nav.append(button);
+    });
+  }
+
+  function render() {
+    const spread = spreads[currentSpread];
+    book.replaceChildren(spread.element);
+    shell.dataset.kind = spread.kind;
+    spiral.hidden = spread.kind !== "dynamic";
+    spreadTitle.textContent = spread.title;
+    counter.textContent = `${currentSpread + 1} / ${spreads.length}`;
+    prevButton.disabled = currentSpread === 0;
+    nextButton.disabled = currentSpread === spreads.length - 1;
+    hydrateSpread(spread.element);
+  }
+
+  function goTo(index, direction) {
+    const next = Math.max(0, Math.min(spreads.length - 1, index));
+    if (next === currentSpread || shell.dataset.turning === "true") return;
+    const dir = direction || (next > currentSpread ? "next" : "prev");
+    const turningPage = captureTurningPage(spreads[currentSpread], dir === "next" ? "right" : "left");
+    turningPage.classList.add(dir === "next" ? "to-left" : "to-right");
+    flipLayer.replaceChildren(turningPage);
+    shell.dataset.turning = "true";
+    currentSpread = next;
+    render();
+    requestAnimationFrame(() => requestAnimationFrame(() => turningPage.classList.add("is-turning")));
+    window.setTimeout(() => {
+      flipLayer.replaceChildren();
+      shell.dataset.turning = "false";
+    }, 720);
+  }
+
+  function captureTurningPage(spread, side) {
+    const turning = document.createElement("div");
+    turning.className = `turning-page ${side}`;
+    if (spread.kind === "dynamic") {
+      const pageToTurn = spread.element.querySelector(`.guide-page.${side}`);
+      if (pageToTurn) turning.append(pageToTurn.cloneNode(true));
+    } else if (spread.kind === "cover") {
+      turning.classList.add("cover-leaf");
+      turning.append(spread.element.querySelector("img").cloneNode(true));
+    } else {
+      const fullSpread = spread.element.cloneNode(true);
+      fullSpread.classList.add("flip-full-spread");
+      turning.append(fullSpread);
+    }
+    return turning;
+  }
+
+  async function fetchTaxon(query) {
+    const response = await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(query)}&rank=species&is_active=true&per_page=6`);
+    if (!response.ok) throw new Error("Taxón no disponible");
+    const payload = await response.json();
+    const normalized = query.toLowerCase();
+    return payload.results.find(item => item.name?.toLowerCase() === normalized) || payload.results[0];
+  }
+
+  async function hydrateSpread(element) {
+    const cards = [...element.querySelectorAll(".species-card[data-query]")];
+    const hero = element.querySelector(".category-hero[data-query]");
+    if (!cards.length && !hero) return;
+    loadingBanner.hidden = false;
+    await Promise.allSettled(cards.map(hydrateCard));
+    if (hero) await hydrateHero(hero);
+    loadingBanner.hidden = true;
+  }
+
+  async function hydrateCard(card) {
+    if (card.dataset.hydrated) return;
+    try {
+      const taxon = await fetchTaxon(card.dataset.query);
+      if (!taxon) return;
+      card.dataset.hydrated = "true";
+      card.dataset.taxonId = taxon.id;
+      card.dataset.taxonUrl = `https://www.inaturalist.org/taxa/${taxon.id}`;
+      const photo = taxon.default_photo;
+      if (photo?.medium_url) {
+        card.querySelector(".species-photo").src = photo.medium_url.replace("square", "medium");
+        card.dataset.photoAttribution = photo.attribution || "iNaturalist";
+      }
+      if (card.dataset.category !== "reptiles" && card.dataset.category !== "flora") findSound(card, taxon.id);
+    } catch (error) {
+      card.dataset.hydrated = "error";
+    }
+  }
+
+  async function hydrateHero(image) {
+    if (image.dataset.hydrated) return;
+    try {
+      const taxon = await fetchTaxon(image.dataset.query);
+      if (taxon?.default_photo?.medium_url) image.src = taxon.default_photo.medium_url.replace("square", "large");
+      image.dataset.hydrated = "true";
+    } catch (error) { image.dataset.hydrated = "error"; }
+  }
+
+  async function findSound(card, taxonId) {
+    try {
+      const response = await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${taxonId}&sounds=true&quality_grade=research&per_page=20&order_by=votes`);
+      if (!response.ok) return;
+      const payload = await response.json();
+      const sound = payload.results.flatMap(result => result.sounds || []).find(entry => entry.file_url);
+      if (!sound) return;
+      card.dataset.soundUrl = sound.file_url;
+      card.dataset.soundAttribution = sound.attribution || sound.license_code || "iNaturalist";
+      card.querySelector("audio").src = sound.file_url;
+      card.querySelector(".sound-button").hidden = false;
+    } catch (error) { /* Sin referencia sonora: el botón permanece oculto. */ }
+  }
+
+  async function toggleSound(card) {
+    const audio = card.querySelector("audio");
+    const button = card.querySelector(".sound-button");
+    if (!audio.src) return;
+    if (audio.paused) {
+      document.querySelectorAll("audio").forEach(other => { if (other !== audio) other.pause(); });
+      await audio.play();
+      button.innerHTML = `<span aria-hidden="true">❚❚</span> PAUSAR`;
+      audio.onended = () => { button.innerHTML = `<span aria-hidden="true">▶</span> ESCUCHAR`; };
+    } else {
+      audio.pause();
+      button.innerHTML = `<span aria-hidden="true">▶</span> ESCUCHAR`;
+    }
+  }
+
+  function openDrawer() { drawer.setAttribute("aria-hidden", "false"); scrim.hidden = false; }
+  function closeDrawer() { drawer.setAttribute("aria-hidden", "true"); scrim.hidden = true; }
+
+  prevButton.addEventListener("click", () => goTo(currentSpread - 1, "prev"));
+  nextButton.addEventListener("click", () => goTo(currentSpread + 1, "next"));
+  document.querySelector("#openIndex").addEventListener("click", openDrawer);
+  document.querySelector("#closeIndex").addEventListener("click", closeDrawer);
+  scrim.addEventListener("click", closeDrawer);
+  window.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") goTo(currentSpread + 1, "next");
+    if (event.key === "ArrowLeft") goTo(currentSpread - 1, "prev");
+    if (event.key === "Escape") closeDrawer();
+  });
+  shell.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  shell.addEventListener("touchend", event => {
+    if (touchStartX === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 55) goTo(currentSpread + (delta < 0 ? 1 : -1), delta < 0 ? "next" : "prev");
+    touchStartX = null;
+  }, { passive: true });
+
+  buildBook();
+})();
