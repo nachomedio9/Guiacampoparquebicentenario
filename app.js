@@ -30,22 +30,15 @@
 
   const spreads = [];
   let currentSpread = 0;
-  let pageNumber = 5;
+  let pageNumber = 1;
   let touchStartX = null;
 
   function addApproved(title, slug, src, cover = false, cleanHeader = false) {
     const element = document.createElement("article");
     element.className = cover ? "approved-cover" : "approved-spread";
-    if (cleanHeader) {
-      element.classList.add("restored-paper-top");
-    }
+    if (cleanHeader) element.classList.add("reflowed-opening");
     element.innerHTML = `<img src="${src}" alt="${title}">`;
-    if (cleanHeader) {
-      const ring = document.createElement("i");
-      ring.className = "top-ring";
-      ring.setAttribute("aria-hidden", "true");
-      element.append(ring);
-    }
+    if (!cover) numberSpread(element);
     spreads.push({ title, slug, kind: cover ? "cover" : "approved", element });
   }
 
@@ -53,7 +46,18 @@
     const element = document.createElement("article");
     element.className = `approved-spread approved-crop crop-${crop}`;
     element.innerHTML = `<div class="crop-window"><img src="${src}" alt="${title}"></div>`;
+    numberSpread(element, crop === "bottom");
     spreads.push({ title, slug, kind: "approved", element });
+  }
+
+  function numberSpread(element, backCover = false) {
+    const sides = backCover ? ["left"] : ["left", "right"];
+    for (const side of sides) {
+      const number = document.createElement("span");
+      number.className = `page-number folio-${side}`;
+      number.textContent = String(pageNumber++).padStart(2, "0");
+      element.append(number);
+    }
   }
 
   function page(side, categoryKey) {
@@ -99,6 +103,10 @@
     const photo = card.querySelector(".species-photo");
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
+    if (item.scientific === "Caracara plancus") {
+      photo.src = "assets/paginas/carancho.jpg";
+      photo.classList.add("photo-full");
+    }
     const origin = card.querySelector(".origin-tag");
     if (item.origin === "introduced") {
       origin.hidden = false;
@@ -131,6 +139,12 @@
     const result = page("pending", categoryKey);
     result.classList.add("category-opener-page");
     result.querySelector(".page-content").innerHTML = `<div class="category-photo"><img class="category-hero" data-query="${firstItem.taxonQuery}" src="${placeholderSvg(categoryKey, category.label)}" alt="${category.label}"></div><div class="category-ribbon">${icons[categoryKey]}<strong>${category.label}</strong></div><div class="category-circles" aria-hidden="true"><i></i><i></i><i></i></div>`;
+    if (categoryKey === "birds") {
+      const photo = result.querySelector(".category-hero");
+      photo.src = "assets/paginas/chaja.jpg";
+      photo.alt = "Chajá en un pastizal";
+      delete photo.dataset.query;
+    }
     return result;
   }
 
@@ -170,6 +184,19 @@
     buildCategorySpreads();
     addApprovedCrop("Registro de campo", "registro", "assets/paginas/99_registro_fuentes_contratapa.png", "top");
     addApprovedCrop("Fuentes y contratapa", "creditos", "assets/paginas/99_registro_fuentes_contratapa.png", "bottom");
+    const illustratedIndex = spreads.find(spread => spread.slug === "como-usar").element;
+    config.categoryOrder.forEach((key, row) => {
+      const target = spreads.findIndex(spread => spread.slug === key);
+      const folio = spreads[target].element.querySelector(".category-opener-page .page-number").textContent;
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "illustrated-index-folio";
+      link.style.setProperty("--row", row);
+      link.textContent = `PÁG. ${folio}`;
+      link.setAttribute("aria-label", `Ir a ${config.categories[key].label}, página ${folio}`);
+      link.addEventListener("click", () => goTo(target));
+      illustratedIndex.append(link);
+    });
     spiral.replaceChildren(...Array.from({ length: 16 }, () => document.createElement("i")));
     buildIndex();
     render();
@@ -194,7 +221,6 @@
     const spread = spreads[currentSpread];
     book.replaceChildren(spread.element);
     shell.dataset.kind = spread.kind;
-    shell.classList.toggle("end-spread", spread.element.classList.contains("approved-crop"));
     spiral.hidden = spread.kind !== "dynamic";
     spreadTitle.textContent = spread.title;
     counter.textContent = `${currentSpread + 1} / ${spreads.length}`;
@@ -264,7 +290,7 @@
       card.dataset.taxonId = taxon.id;
       card.dataset.taxonUrl = `https://www.inaturalist.org/taxa/${taxon.id}`;
       const photo = taxon.default_photo;
-      if (photo?.medium_url) {
+      if (photo?.medium_url && !card.querySelector(".photo-full")) {
         card.querySelector(".species-photo").src = photo.medium_url.replace("square", "medium");
         card.dataset.photoAttribution = photo.attribution || "iNaturalist";
       }
