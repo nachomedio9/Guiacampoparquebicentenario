@@ -39,7 +39,7 @@ window.SPECIES = [
   S("amphibians", "Rana llorona", "Physalaemus biligonigerus", 3, 5, { compare: "hand" }),
   S("amphibians", "Rana maulladora", "Physalaemus albonotatus", 3, 4.5, { compare: "hand" }),
   S("amphibians", "Rana mono de vientre pintado", "Pithecopus sauvagii", 7, 10, {
-    compare: "hand", taxonQuery: "Pithecopus sauvagii", taxonNote: "Nombre actualizado; anteriormente Phyllomedusa sauvagii."
+    compare: "hand", taxonQuery: "Phyllomedusa sauvagii", taxonNote: "iNaturalist indexa la especie como Phyllomedusa sauvagii."
   }),
   S("amphibians", "Rana piadora", "Leptodactylus latinasus", 3, 5, { compare: "hand" }),
   S("amphibians", "Ranita cuatro ojos de Juliaca", "Pleurodema cinereum", 3, 5, { compare: "hand", taxonNote: "Nombre común y presencia en el parque a validar." }),

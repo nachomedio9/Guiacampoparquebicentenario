@@ -19,6 +19,8 @@ button{font:inherit}
   mix-blend-mode:multiply;
 }
 .illustrated-leaf .page-content{background:#e6f1e3}
+.illustrated-leaf.left .page-content{width:96%}
+.illustrated-leaf.right .page-content{width:96%;margin-left:auto}
 .back-cover .leaf-art{mix-blend-mode:normal}
 .illustrated-index-folio{
   position:absolute;z-index:5;top:calc(13.5% + var(--row) * 10.45%);right:4.5%;

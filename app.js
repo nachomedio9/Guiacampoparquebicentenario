@@ -115,6 +115,10 @@
       photo.src = "assets/paginas/carancho.jpg";
       photo.classList.add("photo-full");
     }
+    if (item.scientific === "Pithecopus sauvagii") {
+      photo.src = "assets/paginas/rana-mono.jpg";
+      photo.classList.add("photo-full");
+    }
     const origin = card.querySelector(".origin-tag");
     if (item.origin === "introduced") {
       origin.hidden = false;

@@ -17,7 +17,8 @@ const pageImages = [
   "assets/paginas/05_ambientes_observar.png",
   "assets/paginas/99_registro_fuentes_contratapa.png",
   "assets/paginas/chaja.jpg",
-  "assets/paginas/carancho.jpg"
+  "assets/paginas/carancho.jpg",
+  "assets/paginas/rana-mono.jpg"
 ];
 
 for (const relativePath of pageImages) {
