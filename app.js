@@ -97,6 +97,18 @@
     "Pithecopus sauvagii": "assets/paginas/rana-mono.jpg",
     "Cyanoloxia brissonii": "assets/paginas/reinamora.jpg"
   };
+  const treePhotos = {
+    "Jacaranda mimosifolia": {
+      tree: "assets/paginas/jacaranda-arbol.jpg",
+      detail: "assets/paginas/jacaranda-detalle.jpg",
+      detailAlt: "Flores y hojas del jacarandá"
+    },
+    "Erythrina crista-galli": {
+      tree: "assets/paginas/ceibo-arbol.jpg",
+      detail: "assets/paginas/ceibo-detalle.jpg",
+      detailAlt: "Flores del ceibo"
+    }
+  };
 
   function createSpeciesCard(item) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
@@ -120,12 +132,23 @@
     const photo = card.querySelector(".species-photo");
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
-    const framedPhoto = framedPhotos[item.scientific];
+    const treePhoto = treePhotos[item.scientific];
+    const framedPhoto = treePhoto?.tree || framedPhotos[item.scientific];
     if (framedPhoto) {
       photo.src = framedPhoto;
       photo.classList.add("photo-full");
       photo.parentElement.classList.add("photo-with-background");
       photo.parentElement.style.setProperty("--photo-background", `url("${framedPhoto}")`);
+    }
+    if (treePhoto) {
+      photo.alt = `Árbol entero: ${item.common}`;
+      photo.parentElement.classList.add("tree-photo");
+      const detail = document.createElement("img");
+      detail.className = "tree-photo-detail";
+      detail.src = treePhoto.detail;
+      detail.alt = treePhoto.detailAlt;
+      detail.loading = "lazy";
+      photo.parentElement.append(detail);
     }
     const origin = card.querySelector(".origin-tag");
     if (item.origin === "introduced") {

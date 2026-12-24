@@ -64,6 +64,11 @@ button{font:inherit}
   filter:blur(.55cqw) brightness(.83);
 }
 .species-photo.photo-full{position:relative;object-fit:contain;background:transparent}
+.tree-photo::before{filter:blur(.55cqw) brightness(.93)}
+.tree-photo-detail{
+  position:absolute;bottom:3%;right:3%;z-index:1;width:34%;height:32%;object-fit:cover;
+  border:1px solid #fff;border-radius:.18cqw;box-shadow:0 1px 3px #001d1690;
+}
 .species-copy section p{display:block;flex:none;font-size:1.25cqw;line-height:1.08;overflow:visible}
 .photo-credits{padding:.75rem 0;font-size:.9rem;line-height:1.4}
 .html-spiral{position:absolute;z-index:24;inset:3% auto 3% 48%;width:4%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}

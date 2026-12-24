@@ -19,7 +19,11 @@ const pageImages = [
   "assets/paginas/chaja.jpg",
   "assets/paginas/carancho.jpg",
   "assets/paginas/rana-mono.jpg",
-  "assets/paginas/reinamora.jpg"
+  "assets/paginas/reinamora.jpg",
+  "assets/paginas/jacaranda-arbol.jpg",
+  "assets/paginas/jacaranda-detalle.jpg",
+  "assets/paginas/ceibo-arbol.jpg",
+  "assets/paginas/ceibo-detalle.jpg"
 ];
 
 for (const relativePath of pageImages) {
