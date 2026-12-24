@@ -15,19 +15,22 @@ const pageImages = [
   "assets/paginas/03_introduccion_ubicacion.png",
   "assets/paginas/04_mapa_rutas.png",
   "assets/paginas/05_ambientes_observar.png",
-  "assets/paginas/99_registro_fuentes_contratapa.png"
+  "assets/paginas/99_registro_fuentes_contratapa.png",
+  "assets/paginas/chaja.jpg",
+  "assets/paginas/carancho.jpg"
 ];
 
 for (const relativePath of pageImages) {
   const bytes = await readFile(path.join(root, relativePath));
-  const dataUri = `data:image/png;base64,${bytes.toString("base64")}`;
+  const mimeType = relativePath.endsWith(".jpg") ? "image/jpeg" : "image/png";
+  const dataUri = `data:${mimeType};base64,${bytes.toString("base64")}`;
   app = app.replaceAll(relativePath, dataUri);
 }
 
 html = html
   .replace(/\s*<link rel="preconnect"[^>]*>\s*/g, "\n")
   .replace(/\s*<link href="https:\/\/fonts\.googleapis\.com[^>]*>\s*/g, "\n")
-  .replace(/<link rel="stylesheet" href="styles\.css">/, `<style>\n${css}\n  </style>`);
+  .replace(/<link rel="stylesheet" href="styles\.css(?:\?[^"]*)?">/, () => `<style>\n${css}\n  </style>`);
 
 const scripts = [
   ["species-data.js", await read("species-data.js")],
@@ -37,7 +40,8 @@ const scripts = [
 ];
 
 for (const [name, source] of scripts) {
-  html = html.replace(`  <script src="${name}"></script>`, `  <script>\n${source}\n  </script>`);
+  const scriptTag = new RegExp(`<script src="${name.replace(".", "\\.")}(?:\\?[^"]*)?"></script>`);
+  html = html.replace(scriptTag, () => `<script>\n${source}\n  </script>`);
 }
 
 html = html.replace(

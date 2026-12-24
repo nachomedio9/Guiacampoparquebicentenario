@@ -33,38 +33,46 @@
   let pageNumber = 1;
   let touchStartX = null;
 
-  function addApproved(title, slug, src, cover = false, cleanHeader = false) {
+  function addCover() {
     const element = document.createElement("article");
-    element.className = cover ? "approved-cover" : "approved-spread";
-    if (cleanHeader) element.classList.add("reflowed-opening");
-    element.innerHTML = `<img src="${src}" alt="${title}">`;
-    if (!cover) numberSpread(element);
-    spreads.push({ title, slug, kind: cover ? "cover" : "approved", element });
+    element.className = "approved-cover";
+    element.innerHTML = '<img src="assets/paginas/01_portada.png" alt="Portada de la guía de campo">';
+    spreads.push({ title: "Portada", slug: "portada", kind: "cover", element });
   }
 
-  function addApprovedCrop(title, slug, src, crop) {
+  // Source rectangles use pixels in the original artwork, independently for each leaf.
+  function addIllustratedSpread(title, slug, src, dimensions, leaves) {
     const element = document.createElement("article");
-    element.className = `approved-spread approved-crop crop-${crop}`;
-    element.innerHTML = `<div class="crop-window"><img src="${src}" alt="${title}"></div>`;
-    numberSpread(element, crop === "bottom");
-    spreads.push({ title, slug, kind: "approved", element });
+    element.className = "dynamic-spread illustrated-spread";
+    leaves.forEach(([label, x, y, width, height, unnumbered], index) => {
+      const leaf = page(index === 0 ? "left" : "right", null, unnumbered);
+      leaf.classList.add("illustrated-leaf");
+      if (unnumbered) leaf.classList.add("back-cover");
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = label;
+      image.className = "leaf-art";
+      image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
+      image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
+      image.style.setProperty("--source-left", `${-x / width * 100}%`);
+      image.style.setProperty("--source-top", `${-y / height * 100}%`);
+      leaf.querySelector(".page-content").append(image);
+      element.append(leaf);
+    });
+    spreads.push({ title, slug, kind: "dynamic", element });
   }
 
-  function numberSpread(element, backCover = false) {
-    const sides = backCover ? ["left"] : ["left", "right"];
-    for (const side of sides) {
+  function page(side, categoryKey, unnumbered = false) {
+    const element = document.createElement("section");
+    element.className = `guide-page ${side}`;
+    if (categoryKey) element.style.setProperty("--category", config.categories[categoryKey].color);
+    element.innerHTML = '<div class="page-content"></div>';
+    if (!unnumbered) {
       const number = document.createElement("span");
-      number.className = `page-number folio-${side}`;
+      number.className = "page-number";
       number.textContent = String(pageNumber++).padStart(2, "0");
       element.append(number);
     }
-  }
-
-  function page(side, categoryKey) {
-    const element = document.createElement("section");
-    element.className = `guide-page ${side}`;
-    element.style.setProperty("--category", config.categories[categoryKey].color);
-    element.innerHTML = `<div class="page-content"></div><span class="page-number">${String(pageNumber++).padStart(2, "0")}</span>`;
     return element;
   }
 
@@ -176,15 +184,30 @@
   }
 
   function buildBook() {
-    addApproved("Portada", "portada", "assets/paginas/01_portada.png", true);
-    addApproved("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", false, true);
-    addApproved("Introducción y ubicación", "introduccion", "assets/paginas/03_introduccion_ubicacion.png", false, true);
-    addApproved("Mapa y rutas ilustrativas", "mapa", "assets/paginas/04_mapa_rutas.png");
-    addApproved("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png");
+    addCover();
+    const openingSize = [1774, 887];
+    addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
+      ["Cómo usar esta guía", 8, 91, 838, 791], ["Contenido", 927, 91, 839, 791]
+    ]);
+    addIllustratedSpread("Introducción y ubicación", "introduccion", "assets/paginas/03_introduccion_ubicacion.png", openingSize, [
+      ["Introducción", 8, 89, 838, 793], ["Dónde estamos", 927, 89, 839, 793]
+    ]);
+    addIllustratedSpread("Mapa y rutas ilustrativas", "mapa", "assets/paginas/04_mapa_rutas.png", openingSize, [
+      ["Recorrer el parque", 14, 12, 831, 860], ["Mapa ilustrativo", 929, 12, 828, 860]
+    ]);
+    addIllustratedSpread("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png", openingSize, [
+      ["Ambientes del parque", 12, 12, 833, 861], ["Cuándo observar", 929, 12, 830, 861]
+    ]);
     buildCategorySpreads();
-    addApprovedCrop("Registro de campo", "registro", "assets/paginas/99_registro_fuentes_contratapa.png", "top");
-    addApprovedCrop("Fuentes y contratapa", "creditos", "assets/paginas/99_registro_fuentes_contratapa.png", "bottom");
-    const illustratedIndex = spreads.find(spread => spread.slug === "como-usar").element;
+    const closingArt = "assets/paginas/99_registro_fuentes_contratapa.png";
+    const closingSize = [1086, 1448];
+    addIllustratedSpread("Registro de campo", "registro", closingArt, closingSize, [
+      ["Mi registro de campo", 22, 134, 496, 616], ["Lista de avistamientos", 570, 134, 494, 616]
+    ]);
+    addIllustratedSpread("Fuentes y contratapa", "creditos", closingArt, closingSize, [
+      ["Fuentes y créditos", 22, 792, 496, 628], ["Contratapa", 570, 792, 494, 628, true]
+    ]);
+    const illustratedIndex = spreads.find(spread => spread.slug === "como-usar").element.querySelector(".right");
     config.categoryOrder.forEach((key, row) => {
       const target = spreads.findIndex(spread => spread.slug === key);
       const folio = spreads[target].element.querySelector(".category-opener-page .page-number").textContent;
@@ -211,7 +234,9 @@
       seen.add(spread.title);
       const button = document.createElement("button");
       button.type = "button";
-      button.innerHTML = `<span>${spread.title}</span><b>${String(index + 1).padStart(2, "0")}</b>`;
+      const folio = (spread.element.querySelector(".category-opener-page .page-number") ||
+        spread.element.querySelector(".page-number"))?.textContent || "";
+      button.innerHTML = `<span>${spread.title}</span><b>${folio}</b>`;
       button.addEventListener("click", () => { closeDrawer(); goTo(index); });
       nav.append(button);
     });
