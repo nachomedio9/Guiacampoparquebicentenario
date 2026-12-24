@@ -37,20 +37,21 @@
     const element = document.createElement("article");
     element.className = cover ? "approved-cover" : "approved-spread";
     if (cleanHeader) {
-      element.classList.add("clean-approved-header");
-      element.dataset.header = "GUÍA DE CAMPO — PARQUE DEL BICENTENARIO";
+      element.classList.add("restored-paper-top");
     }
     element.innerHTML = `<img src="${src}" alt="${title}">`;
+    if (cleanHeader) {
+      const ring = document.createElement("i");
+      ring.className = "top-ring";
+      ring.setAttribute("aria-hidden", "true");
+      element.append(ring);
+    }
     spreads.push({ title, slug, kind: cover ? "cover" : "approved", element });
   }
 
-  function addApprovedCrop(title, slug, src, crop, cleanHeader = false) {
+  function addApprovedCrop(title, slug, src, crop) {
     const element = document.createElement("article");
     element.className = `approved-spread approved-crop crop-${crop}`;
-    if (cleanHeader) {
-      element.classList.add("clean-approved-header");
-      element.dataset.header = "GUÍA DE CAMPO — PARQUE DEL BICENTENARIO";
-    }
     element.innerHTML = `<div class="crop-window"><img src="${src}" alt="${title}"></div>`;
     spreads.push({ title, slug, kind: "approved", element });
   }
@@ -59,7 +60,7 @@
     const element = document.createElement("section");
     element.className = `guide-page ${side}`;
     element.style.setProperty("--category", config.categories[categoryKey].color);
-    element.innerHTML = `<div class="page-top"><b>GUÍA DE CAMPO — PARQUE DEL BICENTENARIO</b><i aria-hidden="true"></i></div><div class="page-content"></div><span class="page-number">${String(pageNumber++).padStart(2, "0")}</span>`;
+    element.innerHTML = `<div class="page-content"></div><span class="page-number">${String(pageNumber++).padStart(2, "0")}</span>`;
     return element;
   }
 
@@ -167,9 +168,9 @@
     addApproved("Mapa y rutas ilustrativas", "mapa", "assets/paginas/04_mapa_rutas.png");
     addApproved("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png");
     buildCategorySpreads();
-    addApprovedCrop("Registro de campo", "registro", "assets/paginas/99_registro_fuentes_contratapa.png", "top", true);
+    addApprovedCrop("Registro de campo", "registro", "assets/paginas/99_registro_fuentes_contratapa.png", "top");
     addApprovedCrop("Fuentes y contratapa", "creditos", "assets/paginas/99_registro_fuentes_contratapa.png", "bottom");
-    spiral.replaceChildren(...Array.from({ length: 12 }, () => document.createElement("i")));
+    spiral.replaceChildren(...Array.from({ length: 16 }, () => document.createElement("i")));
     buildIndex();
     render();
   }
@@ -193,6 +194,7 @@
     const spread = spreads[currentSpread];
     book.replaceChildren(spread.element);
     shell.dataset.kind = spread.kind;
+    shell.classList.toggle("end-spread", spread.element.classList.contains("approved-crop"));
     spiral.hidden = spread.kind !== "dynamic";
     spreadTitle.textContent = spread.title;
     counter.textContent = `${currentSpread + 1} / ${spreads.length}`;
