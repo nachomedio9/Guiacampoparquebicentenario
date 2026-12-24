@@ -18,7 +18,8 @@ const pageImages = [
   "assets/paginas/99_registro_fuentes_contratapa.png",
   "assets/paginas/chaja.jpg",
   "assets/paginas/carancho.jpg",
-  "assets/paginas/rana-mono.jpg"
+  "assets/paginas/rana-mono.jpg",
+  "assets/paginas/reinamora.jpg"
 ];
 
 for (const relativePath of pageImages) {
@@ -37,6 +38,7 @@ const scripts = [
   ["species-data.js", await read("species-data.js")],
   ["conservation-data.js", await read("conservation-data.js")],
   ["conservation-overrides.js", await read("conservation-overrides.js")],
+  ["fichas-csv.js", await read("fichas-csv.js")],
   ["app.js", app]
 ];
 

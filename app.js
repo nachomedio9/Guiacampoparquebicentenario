@@ -77,6 +77,8 @@
   }
 
   function compactDescription(item) {
+    const entry = window.GUIDE_FIELD_NOTES?.[item.scientific];
+    if (entry) return entry.description;
     if (item.description && !item.description.startsWith("Ficha inicial")) return item.description;
     if (item.category === "flora") return "Árbol incluido en el relevamiento preliminar del parque.";
     if (item.category === "birds") return "Ave incluida en el listado preliminar de observación del parque.";
@@ -86,8 +88,15 @@
   }
 
   function compactHabitat(item) {
-    return item.habitat || config.categories[item.category].habitat;
+    return window.GUIDE_FIELD_NOTES?.[item.scientific]?.habitat ||
+      item.habitat || config.categories[item.category].habitat;
   }
+
+  const framedPhotos = {
+    "Caracara plancus": "assets/paginas/carancho.jpg",
+    "Pithecopus sauvagii": "assets/paginas/rana-mono.jpg",
+    "Cyanoloxia brissonii": "assets/paginas/reinamora.jpg"
+  };
 
   function createSpeciesCard(item) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
@@ -111,13 +120,12 @@
     const photo = card.querySelector(".species-photo");
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
-    if (item.scientific === "Caracara plancus") {
-      photo.src = "assets/paginas/carancho.jpg";
+    const framedPhoto = framedPhotos[item.scientific];
+    if (framedPhoto) {
+      photo.src = framedPhoto;
       photo.classList.add("photo-full");
-    }
-    if (item.scientific === "Pithecopus sauvagii") {
-      photo.src = "assets/paginas/rana-mono.jpg";
-      photo.classList.add("photo-full");
+      photo.parentElement.classList.add("photo-with-background");
+      photo.parentElement.style.setProperty("--photo-background", `url("${framedPhoto}")`);
     }
     const origin = card.querySelector(".origin-tag");
     if (item.origin === "introduced") {
@@ -256,7 +264,27 @@
     prevButton.disabled = currentSpread === 0;
     nextButton.disabled = currentSpread === spreads.length - 1;
     hydrateSpread(spread.element);
+    fitFieldNotes();
   }
+
+  function fitFieldNotes() {
+    for (const paragraph of book.querySelectorAll(".species-copy section p")) {
+      paragraph.style.removeProperty("font-size");
+      const label = paragraph.previousElementSibling;
+      const section = paragraph.parentElement;
+      const style = getComputedStyle(paragraph);
+      const base = parseFloat(style.fontSize);
+      const padding = parseFloat(getComputedStyle(section).paddingBottom);
+      const available = section.clientHeight - label.offsetHeight - parseFloat(style.marginTop) - padding;
+      for (let ratio = 1; paragraph.offsetHeight > available + 1 && ratio > .76;) {
+        ratio -= .04;
+        paragraph.style.fontSize = `${base * ratio}px`;
+      }
+    }
+  }
+
+  new ResizeObserver(fitFieldNotes).observe(book);
+  document.fonts.ready.then(fitFieldNotes);
 
   function goTo(index, direction) {
     const next = Math.max(0, Math.min(spreads.length - 1, index));
@@ -349,6 +377,7 @@
       card.dataset.soundAttribution = sound.attribution || sound.license_code || "iNaturalist";
       card.querySelector("audio").src = sound.file_url;
       card.querySelector(".sound-button").hidden = false;
+      if (book.contains(card)) fitFieldNotes();
     } catch (error) { /* Sin referencia sonora: el botón permanece oculto. */ }
   }
 
