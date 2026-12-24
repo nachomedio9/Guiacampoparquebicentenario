@@ -103,12 +103,26 @@
       detail: "assets/paginas/jacaranda-detalle.jpg",
       detailAlt: "Flores y hojas del jacarandá"
     },
-    "Erythrina crista-galli": {
-      tree: "assets/paginas/ceibo-arbol.jpg",
-      detail: "assets/paginas/ceibo-detalle.jpg",
-      detailAlt: "Flores del ceibo"
-    }
+    ...window.ADDITIONAL_TREE_PHOTOS
   };
+
+  function addTreePhotoCredits() {
+    const list = document.querySelector("#treePhotoCredits");
+    for (const item of species) {
+      const credits = treePhotos[item.scientific]?.credits;
+      if (!credits?.length) continue;
+      const row = document.createElement("li");
+      row.append(`${item.common} `);
+      for (const [index, credit] of credits.entries()) {
+        if (index > 0) row.append(" · ");
+        const source = document.createElement("a");
+        source.href = credit.source;
+        source.textContent = `${credit.role} (${credit.attribution})`;
+        row.append(source);
+      }
+      list.append(row);
+    }
+  }
 
   function createSpeciesCard(item) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
@@ -141,7 +155,7 @@
       photo.parentElement.style.setProperty("--photo-background", `url("${framedPhoto}")`);
     }
     if (treePhoto) {
-      photo.alt = `Árbol entero: ${item.common}`;
+      photo.alt = `Porte del árbol: ${item.common}`;
       photo.parentElement.classList.add("tree-photo");
       const detail = document.createElement("img");
       detail.className = "tree-photo-detail";
@@ -219,6 +233,7 @@
   }
 
   function buildBook() {
+    addTreePhotoCredits();
     addCover();
     const openingSize = [1774, 887];
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [

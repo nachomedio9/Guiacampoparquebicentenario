@@ -6,8 +6,9 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const read = file => readFile(path.join(root, file), "utf8");
 
 let html = await read("index.html");
-let css = await read("styles.css");
+const css = await read("styles.css");
 let app = await read("app.js");
+let treePhotos = await read("tree-photos.js");
 
 const pageImages = [
   "assets/paginas/01_portada.png",
@@ -21,9 +22,7 @@ const pageImages = [
   "assets/paginas/rana-mono.jpg",
   "assets/paginas/reinamora.jpg",
   "assets/paginas/jacaranda-arbol.jpg",
-  "assets/paginas/jacaranda-detalle.jpg",
-  "assets/paginas/ceibo-arbol.jpg",
-  "assets/paginas/ceibo-detalle.jpg"
+  "assets/paginas/jacaranda-detalle.jpg"
 ];
 
 for (const relativePath of pageImages) {
@@ -31,6 +30,11 @@ for (const relativePath of pageImages) {
   const mimeType = relativePath.endsWith(".jpg") ? "image/jpeg" : "image/png";
   const dataUri = `data:${mimeType};base64,${bytes.toString("base64")}`;
   app = app.replaceAll(relativePath, dataUri);
+}
+
+for (const asset of new Set(treePhotos.match(/assets\/paginas\/[\w-]+\.jpg/g) || [])) {
+  const bytes = await readFile(path.join(root, asset));
+  treePhotos = treePhotos.replaceAll(asset, `data:image/jpeg;base64,${bytes.toString("base64")}`);
 }
 
 html = html
@@ -43,6 +47,7 @@ const scripts = [
   ["conservation-data.js", await read("conservation-data.js")],
   ["conservation-overrides.js", await read("conservation-overrides.js")],
   ["fichas-csv.js", await read("fichas-csv.js")],
+  ["tree-photos.js", treePhotos],
   ["app.js", app]
 ];
 
