@@ -4,28 +4,44 @@ window.GUIDE_FIELD_NOTES = {
     "habitat": "Bosques abiertos, sabanas y áreas modificadas del centro y norte de Sudamérica austral. Se reproduce en cuerpos de agua someros."
   },
   "Odontophrynus asper": {
-    "description": "4–6 cm. Anfibio rechoncho de patas cortas y dorso verrugoso. Pasa buena parte del tiempo oculto o enterrado y emerge con la humedad.",
-    "habitat": "Pastizales y suelos húmedos con charcas temporarias en el centro y norte de Argentina, Uruguay y países vecinos. Identificación local a confirmar."
+    "description": "4–6 cm. Anfibio de cuerpo robusto y dorso verrugoso que se entierra. La identificación del registro del parque sigue abierta.",
+    "habitat": "Pastizales y suelos húmedos. El inventario lo anotó como O. americanus en la laguna y las charcas temporarias."
+  },
+  "Leptodactylus macrosternum": {
+    "description": "Hasta 9 cm. Rana robusta, con manchas pardas y pliegues en el dorso. Construye nidos flotantes de espuma.",
+    "habitat": "Charcas, lagunas y bajos inundables. En el parque se registró en el borde de la laguna y el sector vegetado cercano."
+  },
+  "Leptodactylus mystacinus": {
+    "description": "4,4–6,7 cm. Una franja oscura recorre el hocico y pasa por el ojo. Hace nidos de espuma en cavidades del suelo.",
+    "habitat": "Pastizales y bordes húmedos. En el parque se registró en el sector vegetado cercano a la laguna, de acceso restringido."
   },
   "Pleurodema borellii": {
     "description": "3–5 cm. Rana pequeña, de dorso variable y dos glándulas lumbares que recuerdan ojos. Se vuelve más visible después de las lluvias.",
     "habitat": "Valles, pastizales serranos y bordes de charcas del noroeste argentino y Bolivia."
+  },
+  "Leptodactylus cf. gualambensis": {
+    "description": "Rana terrestre del complejo L. fuscus. El inventario usó ese nombre. La revisión de 2025 indica afinidad con L. gualambensis, pendiente de confirmar en el parque.",
+    "habitat": "Registrada en el borde de la laguna y el pastizal con charcas temporarias. La foto ilustra L. gualambensis."
   },
   "Physalaemus biligonigerus": {
     "description": "3–5 cm. Rana pequeña y terrestre, de tonos pardos. Los machos cantan en época de lluvias y la pareja deja los huevos en nidos de espuma.",
     "habitat": "Pastizales, sabanas y ambientes rurales con charcas poco profundas del centro y norte de Argentina y países limítrofes."
   },
   "Physalaemus albonotatus": {
-    "description": "3–4,5 cm. Rana pequeña de coloración variable, activa sobre todo en noches húmedas. Su canto y sus nidos de espuma ayudan a detectarla.",
-    "habitat": "Pastizales inundables, bajos y charcas temporarias del norte y nordeste argentino y regiones vecinas."
+    "description": "3–4,5 cm. Rana pequeña de color variable y actividad nocturna. El inventario la publicó con el nombre P. cuqui.",
+    "habitat": "Bajos inundables. En el parque se registró en el borde de la laguna y en pastizales con charcas temporarias."
   },
-  "Pithecopus sauvagii": {
-    "description": "7–10 cm. Rana arborícola robusta, verde y con marcas claras en los flancos. Se desplaza despacio por las ramas y deposita huevos en hojas sobre el agua.",
-    "habitat": "Bosques secos y matorrales chaqueños con arbustos o árboles cerca de charcas, en el norte argentino y países vecinos."
+  "Phyllomedusa sauvagii": {
+    "description": "7–10 cm. Rana arborícola verde con marcas claras en los flancos. Deposita huevos en hojas sobre el agua.",
+    "habitat": "Bosques secos y matorrales chaqueños con árboles cerca de charcas. Presencia en el parque a verificar."
   },
   "Leptodactylus latinasus": {
     "description": "3–5 cm. Rana pequeña y terrestre. El macho emite un silbido corto desde huecos del suelo donde se forman nidos de espuma.",
     "habitat": "Pastizales, terrenos abiertos y áreas rurales con depresiones que se inundan, en el centro y norte de Argentina y países vecinos."
+  },
+  "Boana riojana": {
+    "description": "5–7,5 cm. Rana trepadora de color variable, a menudo verde o parda, con discos adhesivos en la punta de los dedos.",
+    "habitat": "Vegetación junto al agua en valles andinos. En el parque se registró en el sector vegetado cercano a la laguna, de acceso restringido."
   },
   "Pleurodema cinereum": {
     "description": "3–5 cm. Rana pequeña de tonos pardos o grises y glándulas lumbares que semejan ojos. La coloración varía entre individuos.",
@@ -34,6 +50,14 @@ window.GUIDE_FIELD_NOTES = {
   "Scinax fuscovarius": {
     "description": "4–6 cm. Ranita trepadora de hocico puntiagudo y discos adhesivos en los dedos, generalmente parda. Canta en bordes húmedos durante la época reproductiva.",
     "habitat": "Bordes de lagunas y charcas, jardines y construcciones próximas al agua, en el norte argentino y otras zonas de Sudamérica oriental."
+  },
+  "Scinax nasicus": {
+    "description": "Ranita pequeña de hocico alargado, con dorso pardo o grisáceo y manchas variables. Los machos cantan desde vegetación próxima al agua.",
+    "habitat": "Charcas y bordes de humedales. En el parque se registró en el borde de la laguna y en el pastizal con charcas temporarias."
+  },
+  "Leptodactylus gracilis": {
+    "description": "4–5,5 cm. Rana esbelta con líneas claras a lo largo del dorso y patas traseras largas. Pone huevos en nidos de espuma.",
+    "habitat": "Pastizales húmedos y bajos inundables. En el parque se registró únicamente en el pastizal con charcas temporarias."
   },
   "Rhinella arenarum": {
     "description": "9–14 cm. Sapo robusto, de piel verrugosa y colores variables. Busca invertebrados al anochecer y se reproduce en el agua.",

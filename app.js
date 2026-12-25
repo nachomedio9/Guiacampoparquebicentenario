@@ -94,7 +94,7 @@
 
   const framedPhotos = {
     "Caracara plancus": "assets/paginas/carancho.jpg",
-    "Pithecopus sauvagii": "assets/paginas/rana-mono.jpg",
+    "Phyllomedusa sauvagii": "assets/paginas/rana-mono.jpg",
     "Cyanoloxia brissonii": "assets/paginas/reinamora.jpg"
   };
   const treePhotos = {
@@ -106,10 +106,16 @@
     ...window.ADDITIONAL_TREE_PHOTOS
   };
 
-  function addTreePhotoCredits() {
-    const list = document.querySelector("#treePhotoCredits");
+  const amphibianMedia = window.AMPHIBIAN_MEDIA || {};
+  const mediaLicenses = {
+    cc0: ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+    "cc-by": ["CC BY", "https://creativecommons.org/licenses/by/4.0/"],
+    "cc-by-sa": ["CC BY-SA", "https://creativecommons.org/licenses/by-sa/4.0/"]
+  };
+
+  function addMediaCredits(list, media) {
     for (const item of species) {
-      const credits = treePhotos[item.scientific]?.credits;
+      const credits = media[item.scientific]?.credits;
       if (!credits?.length) continue;
       const row = document.createElement("li");
       row.append(`${item.common} `);
@@ -119,6 +125,14 @@
         source.href = credit.source;
         source.textContent = `${credit.role} (${credit.attribution})`;
         row.append(source);
+        const license = mediaLicenses[credit.license];
+        if (license) {
+          const link = document.createElement("a");
+          link.href = license[1];
+          link.textContent = license[0];
+          row.append(" · ", link);
+        }
+        if (credit.place) row.append(` · ${credit.place}`);
       }
       list.append(row);
     }
@@ -147,9 +161,11 @@
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
     const treePhoto = treePhotos[item.scientific];
-    const framedPhoto = treePhoto?.tree || framedPhotos[item.scientific];
+    const media = amphibianMedia[item.scientific];
+    const framedPhoto = treePhoto?.tree || media?.photo || framedPhotos[item.scientific];
     if (framedPhoto) {
       photo.src = framedPhoto;
+      if (media?.photoAlt) photo.alt = media.photoAlt;
       photo.classList.add("photo-full");
       photo.parentElement.classList.add("photo-with-background");
       photo.parentElement.style.setProperty("--photo-background", `url("${framedPhoto}")`);
@@ -172,8 +188,16 @@
     const note = card.querySelector(".taxon-note");
     if (item.taxonNote) { note.hidden = false; note.textContent = item.taxonNote; }
     const soundButton = card.querySelector(".sound-button");
-    if (item.category === "reptiles" || item.category === "flora") soundButton.remove();
-    else soundButton.addEventListener("click", () => toggleSound(card));
+    if (item.category === "reptiles" || item.category === "flora" || (media && !media.sound)) {
+      soundButton.remove();
+    } else {
+      soundButton.addEventListener("click", () => toggleSound(card));
+      if (media?.sound) {
+        const recording = media.credits.find(credit => credit.role === "Canto");
+        setCardSound(card, media.sound, recording.attribution);
+      }
+    }
+    if (media) card.dataset.hydrated = "true";
     return card;
   }
 
@@ -233,7 +257,8 @@
   }
 
   function buildBook() {
-    addTreePhotoCredits();
+    addMediaCredits(document.querySelector("#treePhotoCredits"), treePhotos);
+    addMediaCredits(document.querySelector("#amphibianMediaCredits"), amphibianMedia);
     addCover();
     const openingSize = [1774, 887];
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
@@ -411,12 +436,23 @@
       const payload = await response.json();
       const sound = payload.results.flatMap(result => result.sounds || []).find(entry => entry.file_url);
       if (!sound) return;
-      card.dataset.soundUrl = sound.file_url;
-      card.dataset.soundAttribution = sound.attribution || sound.license_code || "iNaturalist";
-      card.querySelector("audio").src = sound.file_url;
-      card.querySelector(".sound-button").hidden = false;
+      setCardSound(card, sound.file_url, sound.attribution || sound.license_code || "iNaturalist");
       if (book.contains(card)) fitFieldNotes();
     } catch (error) { /* Sin referencia sonora: el botón permanece oculto. */ }
+  }
+
+  function setCardSound(card, url, attribution) {
+    const audio = card.querySelector("audio");
+    const button = card.querySelector(".sound-button");
+    const listenLabel = button.innerHTML;
+    audio.src = url;
+    audio.addEventListener("play", () => {
+      button.innerHTML = '<span aria-hidden="true">❚❚</span> PAUSAR';
+    });
+    audio.addEventListener("pause", () => { button.innerHTML = listenLabel; });
+    audio.addEventListener("ended", () => { button.innerHTML = listenLabel; });
+    button.title = attribution;
+    button.hidden = false;
   }
 
   async function toggleSound(card) {
@@ -425,12 +461,13 @@
     if (!audio.src) return;
     if (audio.paused) {
       document.querySelectorAll("audio").forEach(other => { if (other !== audio) other.pause(); });
-      await audio.play();
-      button.innerHTML = `<span aria-hidden="true">❚❚</span> PAUSAR`;
-      audio.onended = () => { button.innerHTML = `<span aria-hidden="true">▶</span> ESCUCHAR`; };
+      try {
+        await audio.play();
+      } catch {
+        button.title = "No se pudo reproducir el sonido";
+      }
     } else {
       audio.pause();
-      button.innerHTML = `<span aria-hidden="true">▶</span> ESCUCHAR`;
     }
   }
 

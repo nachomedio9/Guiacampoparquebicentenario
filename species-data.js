@@ -35,15 +35,19 @@ window.SPECIES = [
   // ANFIBIOS
   S("amphibians", "Cururú", "Rhinella diptycha", 12, 20, { compare: "hand" }),
   S("amphibians", "Escuercito común", "Odontophrynus asper", 4, 6, { compare: "hand", taxonNote: "Identidad y presencia local a validar." }),
+  S("amphibians", "Rana chaqueña", "Leptodactylus macrosternum", 5, 9, { taxonNote: "Publicada como Leptodactylus chaquensis." }),
   S("amphibians", "Rana de cuatro ojos rojiza", "Pleurodema borellii", 3, 5, { compare: "hand" }),
+  S("amphibians", "Rana de bigotes", "Leptodactylus mystacinus", 4.4, 6.7),
+  S("amphibians", "Rana excavadora", "Leptodactylus cf. gualambensis", 3.5, 5, { taxonNote: "Registro publicado como Leptodactylus fuscus. Identidad local a confirmar." }),
   S("amphibians", "Rana llorona", "Physalaemus biligonigerus", 3, 5, { compare: "hand" }),
   S("amphibians", "Rana maulladora", "Physalaemus albonotatus", 3, 4.5, { compare: "hand" }),
-  S("amphibians", "Rana mono de vientre pintado", "Pithecopus sauvagii", 7, 10, {
-    compare: "hand", taxonQuery: "Phyllomedusa sauvagii", taxonNote: "iNaturalist indexa la especie como Phyllomedusa sauvagii."
-  }),
+  S("amphibians", "Rana mono de vientre pintado", "Phyllomedusa sauvagii", 7, 10, { taxonNote: "Presencia en el parque a verificar." }),
   S("amphibians", "Rana piadora", "Leptodactylus latinasus", 3, 5, { compare: "hand" }),
+  S("amphibians", "Rana trepadora andina", "Boana riojana", 5, 7.5),
   S("amphibians", "Ranita cuatro ojos de Juliaca", "Pleurodema cinereum", 3, 5, { compare: "hand", taxonNote: "Nombre común y presencia en el parque a validar." }),
   S("amphibians", "Ranita hocicuda común", "Scinax fuscovarius", 4, 6, { compare: "hand" }),
+  S("amphibians", "Ranita hocicuda lisa", "Scinax nasicus", 2.5, 4),
+  S("amphibians", "Ranita rayada", "Leptodactylus gracilis", 4, 5.5),
   S("amphibians", "Sapo argentino", "Rhinella arenarum", 9, 14, { compare: "hand" }),
 
   // REPTILES

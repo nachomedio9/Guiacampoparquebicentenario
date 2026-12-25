@@ -8,7 +8,6 @@ const read = file => readFile(path.join(root, file), "utf8");
 let html = await read("index.html");
 const css = await read("styles.css");
 let app = await read("app.js");
-let treePhotos = await read("tree-photos.js");
 
 const pageImages = [
   "assets/paginas/01_portada.png",
@@ -32,9 +31,15 @@ for (const relativePath of pageImages) {
   app = app.replaceAll(relativePath, dataUri);
 }
 
-for (const asset of new Set(treePhotos.match(/assets\/paginas\/[\w-]+\.jpg/g) || [])) {
-  const bytes = await readFile(path.join(root, asset));
-  treePhotos = treePhotos.replaceAll(asset, `data:image/jpeg;base64,${bytes.toString("base64")}`);
+async function embedMediaManifest(filename) {
+  let manifest = await read(filename);
+  const assets = new Set(manifest.match(/assets\/(?:paginas|anfibios)\/[\w-]+\.(?:jpg|m4a)/g) || []);
+  for (const asset of assets) {
+    const bytes = await readFile(path.join(root, asset));
+    const mimeType = asset.endsWith(".m4a") ? "audio/mp4" : "image/jpeg";
+    manifest = manifest.replaceAll(asset, `data:${mimeType};base64,${bytes.toString("base64")}`);
+  }
+  return manifest;
 }
 
 html = html
@@ -47,7 +52,8 @@ const scripts = [
   ["conservation-data.js", await read("conservation-data.js")],
   ["conservation-overrides.js", await read("conservation-overrides.js")],
   ["fichas-csv.js", await read("fichas-csv.js")],
-  ["tree-photos.js", treePhotos],
+  ["tree-photos.js", await embedMediaManifest("tree-photos.js")],
+  ["amphibian-media.js", await embedMediaManifest("amphibian-media.js")],
   ["app.js", app]
 ];
 

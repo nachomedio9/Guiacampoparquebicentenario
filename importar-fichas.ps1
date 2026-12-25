@@ -12,6 +12,10 @@ foreach ($entry in $entries) {
         habitat = $entry.Hábitat
     }
 }
-if ($notes.Count -ne 86) { throw "Se esperaban 86 especies, se encontraron $($notes.Count)." }
+$speciesData = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'species-data.js')
+$scientificNames = [regex]::Matches($speciesData, '(?m)^\s*S\("[^"]+", "[^"]+", "([^"]+)"') |
+    ForEach-Object { $_.Groups[1].Value }
+$differences = Compare-Object -ReferenceObject @($scientificNames) -DifferenceObject @($notes.Keys)
+if ($differences) { throw "El CSV y la guía tienen especies distintas: $($differences.InputObject -join ', ')." }
 $json = $notes | ConvertTo-Json -Depth 3
 Set-Content -LiteralPath (Join-Path $PSScriptRoot 'fichas-csv.js') -Encoding utf8 -Value "window.GUIDE_FIELD_NOTES = $json;"
