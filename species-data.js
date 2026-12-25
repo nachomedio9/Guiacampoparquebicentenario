@@ -63,9 +63,14 @@ window.SPECIES = [
   S("reptiles", "Culebra yungueña", "Erythrolamprus ceii", 60, 100, {
     sourceUrl: "https://www.argentinat.org/taxa/539034", compare: "person"
   }),
+  S("reptiles", "Culebra trepadora yungueña", "Philodryas varia", null, 150),
+  S("reptiles", "Escinco rayado", "Aspronema dorsivittatum", null, 11),
   S("reptiles", "Falsa yarará sapera", "Xenodon merremii", 80, 140, { compare: "person" }),
+  S("reptiles", "Gecko de Borelli", "Homonota borellii", null, null),
+  S("reptiles", "Lagartija parda chaqueña", "Cercosaura schreibersii", 10, 12),
+  S("reptiles", "Ñanduriré común", "Dipsas turgida", null, 40),
   S("reptiles", "Tortuga de laguna", "Phrynops hilarii", 35, 45, {
-    compare: "hand", taxonNote: "Asignación provisoria: confirmar la especie observada en el parque."
+    compare: "hand", sourceUrl: "https://www.inaturalist.org/observations/153580260"
   }),
   S("reptiles", "Viborita ciega", "Amphisbaena darwinii", 25, 45, {
     sourceUrl: "https://www.argentinat.org/taxa/539252", compare: "hand"

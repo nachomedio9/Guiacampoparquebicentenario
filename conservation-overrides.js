@@ -27,6 +27,21 @@ Object.assign(window.CONSERVATION_STATUS, {
   },
   "Leptodactylus cf. gualambensis": {
     status: "NE", authority: "Identificación local provisional", url: "https://doi.org/10.3897/vz.75.e159878"
+  },
+  "Aspronema dorsivittatum": {
+    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/47102592/47102603"
+  },
+  "Cercosaura schreibersii": {
+    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/178697/61324472"
+  },
+  "Dipsas turgida": {
+    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/15182460/15182475"
+  },
+  "Homonota borellii": {
+    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/56234098/56234103"
+  },
+  "Philodryas varia": {
+    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/177438/61320187"
   }
 });
 window.CONSERVATION_STATUS["Acer saccharinum"] = {

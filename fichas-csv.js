@@ -75,17 +75,37 @@ window.GUIDE_FIELD_NOTES = {
     "description": "15–25 cm. Serpiente diminuta y delgada, parecida a una lombriz. Pasa casi toda su vida bajo tierra, donde consume pequeños invertebrados.",
     "habitat": "Suelos sueltos y refugios bajo piedras o troncos en bosques abiertos, matorrales y pastizales de Sudamérica austral."
   },
+  "Philodryas varia": {
+    "description": "Hasta 150 cm. Culebra alargada de color variable, con el borde de la boca a menudo amarillento. Se desplaza por el suelo y trepa a la vegetación.",
+    "habitat": "Bosques y matorrales del noroeste. Registro en Salta Capital, presencia en el parque por confirmar."
+  },
   "Erythrolamprus ceii": {
     "description": "60–100 cm. Culebra de porte mediano y cuerpo alargado. Puede verse en el suelo o cerca del agua, donde busca presas pequeñas.",
     "habitat": "Ambientes húmedos y bordes de cursos de agua del noroeste argentino, especialmente en paisajes de Yungas."
+  },
+  "Aspronema dorsivittatum": {
+    "description": "Lagartija de cuerpo alargado, con escamas lisas y brillantes y franjas oscuras que recorren el dorso. Se mueve entre pastos y hojarasca.",
+    "habitat": "Pastizales y bordes vegetados. Registros en Salta Capital y San Lorenzo, presencia en el parque por confirmar."
   },
   "Xenodon merremii": {
     "description": "80–140 cm. Culebra robusta de coloración muy variable. Aplana la parte anterior del cuerpo cuando se siente amenazada y se alimenta sobre todo de anfibios.",
     "habitat": "Pastizales, sabanas, bordes de bosque y áreas rurales del norte y centro de Argentina y regiones vecinas."
   },
+  "Homonota borellii": {
+    "description": "Gecko pequeño, de ojos grandes, piel oscura y escamas dorsales rugosas. Sale de noche a buscar insectos y otros invertebrados.",
+    "habitat": "Rocas, grietas y construcciones con refugios. Registro en el centro de Salta, presencia en el parque por confirmar."
+  },
+  "Cercosaura schreibersii": {
+    "description": "Longitud total orientativa: 10–12 cm. Lagartija pequeña de dorso pardo, con líneas claras y cola larga. Se mueve a ras del suelo.",
+    "habitat": "Pastizales y bordes vegetados con refugios bajo restos vegetales. Registro en La Caldera, presencia en el parque por confirmar."
+  },
+  "Dipsas turgida": {
+    "description": "Culebra pequeña de cabeza redondeada y manchas oscuras sobre fondo pardo. Es principalmente nocturna y se alimenta de caracoles y babosas.",
+    "habitat": "Ambientes vegetados y húmedos, incluidos bordes de bosque. Registro en La Caldera, presencia en el parque por confirmar."
+  },
   "Phrynops hilarii": {
     "description": "35–45 cm. Tortuga acuática de caparazón aplanado y dos barbillas bajo el mentón. Se asolea en orillas o troncos y se sumerge al ser molestada.",
-    "habitat": "Lagunas, bañados, arroyos y ríos lentos de la cuenca del Plata. La identificación de la tortuga del parque sigue siendo provisional."
+    "habitat": "Lagunas, bañados y cursos de agua lentos. Tiene un registro fotográfico en el canal de salida de la laguna del parque."
   },
   "Amphisbaena darwinii": {
     "description": "25–45 cm. Reptil excavador sin patas, de cuerpo cilíndrico con anillos y ojos reducidos. Se alimenta de pequeños invertebrados bajo tierra.",

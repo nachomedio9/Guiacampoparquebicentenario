@@ -107,6 +107,7 @@
   };
 
   const amphibianMedia = window.AMPHIBIAN_MEDIA || {};
+  const reptileMedia = window.REPTILE_MEDIA || {};
   const mediaLicenses = {
     cc0: ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
     "cc-by": ["CC BY", "https://creativecommons.org/licenses/by/4.0/"],
@@ -115,7 +116,7 @@
 
   function addMediaCredits(list, media) {
     for (const item of species) {
-      const credits = media[item.scientific]?.credits;
+      const { credits, record } = media[item.scientific] || {};
       if (!credits?.length) continue;
       const row = document.createElement("li");
       row.append(`${item.common} `);
@@ -133,6 +134,12 @@
           row.append(" · ", link);
         }
         if (credit.place) row.append(` · ${credit.place}`);
+      }
+      if (record) {
+        const evidence = document.createElement("a");
+        evidence.href = record;
+        evidence.textContent = "Registro en los alrededores";
+        row.append(" · ", evidence);
       }
       list.append(row);
     }
@@ -161,7 +168,7 @@
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
     const treePhoto = treePhotos[item.scientific];
-    const media = amphibianMedia[item.scientific];
+    const media = amphibianMedia[item.scientific] || reptileMedia[item.scientific];
     const framedPhoto = treePhoto?.tree || media?.photo || framedPhotos[item.scientific];
     if (framedPhoto) {
       photo.src = framedPhoto;
@@ -266,6 +273,7 @@
   function buildBook() {
     addMediaCredits(document.querySelector("#treePhotoCredits"), treePhotos);
     addMediaCredits(document.querySelector("#amphibianMediaCredits"), amphibianMedia);
+    addMediaCredits(document.querySelector("#reptileMediaCredits"), reptileMedia);
     addCover();
     const openingSize = [1774, 887];
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
