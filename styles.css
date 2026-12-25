@@ -38,6 +38,12 @@ button{font:inherit}
 .guide-page{min-width:0;height:100%;position:relative;overflow:hidden;background:linear-gradient(110deg,#fbfdf9 0%,#eef8eb 75%,#e4f1e2 100%);border:1px solid #acc2b1}
 .guide-page.left{border-radius:13px 2px 2px 13px;box-shadow:inset -12px 0 18px -18px #102f1d}.guide-page.right{border-radius:2px 13px 13px 2px;box-shadow:inset 12px 0 18px -18px #102f1d}
 .page-content{height:100%;position:relative}.page-number{position:absolute;bottom:1.4%;left:2.3%;z-index:8;padding:.35cqw .8cqw;background:var(--deep);color:#fff;border-radius:0 .5cqw 0 0;font:900 1.05cqw/1 "Arial Narrow",Impact,sans-serif}
+.amphibian-notes{padding:5% 7%;font:400 1.56cqw/1.25 Arial,sans-serif}
+.amphibian-notes h2{margin:0;padding:.65cqw 1.4cqw;color:#fff;background:var(--category);clip-path:polygon(0 0,100% 0,94% 100%,0 100%);font:italic 900 3.4cqw/1.05 "Barlow Condensed","Arial Narrow",Impact,sans-serif}
+.amphibian-notes a,.amphibian-notes dt{color:#00545c;font-weight:700}
+.amphibian-notes dl{margin:0}
+.amphibian-notes dt{margin-top:1cqw;padding-top:.65cqw;border-top:1px solid #9cbba9}
+.amphibian-notes dd{margin:.25cqw 0 0}
 .guide-page.right .page-number{left:auto;right:2.3%;border-radius:.5cqw 0 0 0}
 .book,.approved-spread,.guide-page,.dynamic-spread{background-color:#e1eedc}
 .guide-page,.dynamic-spread{background-image:none}

@@ -231,12 +231,21 @@
 
   function buildCategorySpreads() {
     const pages = [];
-    config.categoryOrder.forEach(categoryKey => {
+    const groups = config.categoryOrder.map(categoryKey => ({
+      categoryKey, group: species.filter(item => item.category === categoryKey)
+    }));
+    const leafCount = groups.reduce((total, {group}) => total + 1 + Math.ceil(group.length / 2), 0);
+    groups.forEach(({categoryKey, group}) => {
       const category = config.categories[categoryKey];
-      const group = species.filter(item => item.category === categoryKey);
       pages.push({ element: categoryOpener(categoryKey, group[0]), title: category.label, slug: categoryKey, cover: true });
       for (let cursor = 0; cursor < group.length; cursor += 2) {
         pages.push({ element: speciesPage("pending", categoryKey, group.slice(cursor, cursor + 2)), title: category.label, slug: `${categoryKey}-${cursor}`, cover: false });
+      }
+      if (categoryKey === "amphibians" && leafCount % 2) {
+        const element = page("pending", categoryKey);
+        const content = document.querySelector("#amphibianNotesTemplate").content.cloneNode(true);
+        element.querySelector(".page-content").append(content);
+        pages.push({ element, title: category.label, slug: "anfibios-fuentes", cover: false });
       }
     });
 
@@ -245,7 +254,6 @@
       const right = pages[index + 1];
       left.element.classList.remove("pending", "right");
       left.element.classList.add("left");
-      if (!right) throw new Error("La secuencia de categorías debe terminar en un pliego completo.");
       right.element.classList.remove("pending", "left");
       right.element.classList.add("right");
       const element = document.createElement("article");
