@@ -8,7 +8,7 @@ window.GUIDE_FIELD_NOTES = {
     "habitat": "Pastizales y suelos húmedos. El inventario lo anotó como O. americanus en la laguna y las charcas temporarias."
   },
   "Leptodactylus macrosternum": {
-    "description": "Hasta 9 cm. Rana robusta, con manchas pardas y pliegues en el dorso. Construye nidos flotantes de espuma.",
+    "description": "Hasta 9 cm. Rana robusta con pliegues dorsales. Hace nidos de espuma. El inventario la publicó como L. chaquensis.",
     "habitat": "Charcas, lagunas y bajos inundables. En el parque se registró en el borde de la laguna y el sector vegetado cercano."
   },
   "Leptodactylus mystacinus": {

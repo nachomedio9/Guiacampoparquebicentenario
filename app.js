@@ -231,27 +231,26 @@
 
   function buildCategorySpreads() {
     const pages = [];
-    const groups = config.categoryOrder.map(categoryKey => ({
-      categoryKey, group: species.filter(item => item.category === categoryKey)
-    }));
-    const leafCount = groups.reduce((total, {group}) => total + 1 + Math.ceil(group.length / 2), 0);
-    groups.forEach(({categoryKey, group}) => {
+    config.categoryOrder.forEach(categoryKey => {
       const category = config.categories[categoryKey];
+      const group = species.filter(item => item.category === categoryKey);
       pages.push({ element: categoryOpener(categoryKey, group[0]), title: category.label, slug: categoryKey, cover: true });
       for (let cursor = 0; cursor < group.length; cursor += 2) {
         pages.push({ element: speciesPage("pending", categoryKey, group.slice(cursor, cursor + 2)), title: category.label, slug: `${categoryKey}-${cursor}`, cover: false });
-      }
-      if (categoryKey === "amphibians" && leafCount % 2) {
-        const element = page("pending", categoryKey);
-        const content = document.querySelector("#amphibianNotesTemplate").content.cloneNode(true);
-        element.querySelector(".page-content").append(content);
-        pages.push({ element, title: category.label, slug: "anfibios-fuentes", cover: false });
       }
     });
 
     for (let index = 0; index < pages.length; index += 2) {
       const left = pages[index];
       const right = pages[index + 1];
+      if (!right) {
+        left.element.classList.replace("pending", "right");
+        const element = document.createElement("article");
+        element.className = "single-leaf-spread";
+        element.append(left.element);
+        spreads.push({ title: left.title, slug: left.slug, kind: "single", element });
+        break;
+      }
       left.element.classList.remove("pending", "right");
       left.element.classList.add("left");
       right.element.classList.remove("pending", "left");
@@ -329,7 +328,7 @@
     const spread = spreads[currentSpread];
     book.replaceChildren(spread.element);
     shell.dataset.kind = spread.kind;
-    spiral.hidden = spread.kind !== "dynamic";
+    spiral.hidden = spread.kind === "cover";
     spreadTitle.textContent = spread.title;
     counter.textContent = `${currentSpread + 1} / ${spreads.length}`;
     prevButton.disabled = currentSpread === 0;
@@ -380,6 +379,9 @@
     if (spread.kind === "dynamic") {
       const pageToTurn = spread.element.querySelector(`.guide-page.${side}`);
       if (pageToTurn) turning.append(pageToTurn.cloneNode(true));
+    } else if (spread.kind === "single") {
+      turning.classList.add("single-leaf-turn");
+      turning.append(spread.element.querySelector(".guide-page").cloneNode(true));
     } else if (spread.kind === "cover") {
       turning.classList.add("cover-leaf");
       turning.append(spread.element.querySelector("img").cloneNode(true));
