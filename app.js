@@ -152,7 +152,8 @@
   const mediaLicenses = {
     cc0: ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
     "cc-by": ["CC BY", "https://creativecommons.org/licenses/by/4.0/"],
-    "cc-by-sa": ["CC BY-SA", "https://creativecommons.org/licenses/by-sa/4.0/"]
+    "cc-by-sa": ["CC BY-SA", "https://creativecommons.org/licenses/by-sa/4.0/"],
+    "cc-by-sa-3.0": ["CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"]
   };
 
   function addMediaCredits(list, media) {
@@ -198,7 +199,9 @@
     card.querySelector(".category-glyph").innerHTML = icons[item.category];
     card.querySelector("h3").textContent = item.common;
     card.querySelector(".scientific").textContent = item.scientific;
+    const treePhoto = treePhotos[item.scientific];
     const conservation = window.CONSERVATION_STATUS?.[item.scientific] || birdMedia[item.scientific]?.conservation ||
+      treePhoto?.conservation ||
       { status: "NE", authority: "Sin evaluación global recuperada" };
     const conservationMark = card.querySelector(".conservation-mark");
     conservationMark.textContent = conservation.status || "NE";
@@ -210,7 +213,6 @@
     const photo = card.querySelector(".species-photo");
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
-    const treePhoto = treePhotos[item.scientific];
     const media = amphibianMedia[item.scientific] || reptileMedia[item.scientific] ||
       mammalMedia[item.scientific] || birdMedia[item.scientific];
     const framedPhoto = treePhoto?.tree || media?.photo || framedPhotos[item.scientific];
@@ -222,7 +224,7 @@
       photo.parentElement.style.setProperty("--photo-background", `url("${framedPhoto}")`);
     }
     if (treePhoto) {
-      photo.alt = `Porte del árbol: ${item.common}`;
+      photo.alt = treePhoto.treeAlt || `Porte del árbol: ${item.common}`;
       photo.parentElement.classList.add("tree-photo");
       const detail = document.createElement("img");
       detail.className = "tree-photo-detail";
@@ -248,7 +250,7 @@
         setCardSound(card, media.sound, recording.attribution);
       }
     }
-    if (media?.photo && item.category !== "mammals") card.dataset.hydrated = "true";
+    if (treePhoto || (media?.photo && item.category !== "mammals")) card.dataset.hydrated = "true";
     return card;
   }
 

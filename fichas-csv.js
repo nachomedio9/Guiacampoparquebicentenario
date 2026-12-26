@@ -1014,5 +1014,109 @@ window.GUIDE_FIELD_NOTES = {
   "Tipuana tipu": {
     "description": "15–25 m. Árbol grande y de copa ancha, con flores amarillas y frutos alados. Su follaje puede caer durante la estación seca o fresca.",
     "habitat": "Bosques del piedemonte de las Yungas del noroeste argentino y Bolivia. Se planta como árbol de sombra."
+  },
+  "Populus nigra 'Italica'": {
+    "description": "Álamo caducifolio de copa estrecha y ramas ascendentes. ‘Italica’ es la identificación propuesta para el registro.",
+    "habitat": "Suelos frescos. Se planta en alineaciones y cortinas rompevientos."
+  },
+  "Populus alba": {
+    "description": "Árbol de corteza clara y hojas verdes por arriba, con el envés cubierto de vello blanco.",
+    "habitat": "Riberas y suelos frescos. En parques forma copas amplias."
+  },
+  "Parasenegalia visco": {
+    "description": "Árbol de copa extendida y hojas bipinnadas finas. Tiene flores claras agrupadas y vainas planas.",
+    "habitat": "Yungas, bosques secos y laderas del noroeste argentino."
+  },
+  "Araucaria bidwillii": {
+    "description": "Conífera de copa ancha, hojas rígidas y punzantes y conos grandes y pesados.",
+    "habitat": "Bosques húmedos de Australia. Se cultiva en parques y jardines amplios."
+  },
+  "Casuarina glauca": {
+    "description": "Árbol de copa fina con ramillas articuladas que parecen agujas. Sus frutos se agrupan en conos leñosos pequeños.",
+    "habitat": "Costas y suelos salobres de Australia. Cultivada en cortinas y espacios abiertos."
+  },
+  "Geoffroea decorticans": {
+    "description": "Árbol de flores amarillas y frutos redondos. La corteza se desprende en placas y deja ver el tronco verde.",
+    "habitat": "Bosques secos, bordes de caminos y ambientes chaqueños."
+  },
+  "Vachellia caven": {
+    "description": "Árbol espinoso de hojas bipinnadas. Tiene flores amarillas en cabezuelas y vainas oscuras y gruesas.",
+    "habitat": "Espinal, pastizales arbolados y bosques abiertos."
+  },
+  "Parkinsonia aculeata": {
+    "description": "Árbol pequeño de ramas verdes y espinosas, hojas finas y flores amarillas con una mancha anaranjada.",
+    "habitat": "Suelos drenados y soleados. Frecuente en ambientes abiertos y bordes de cursos de agua."
+  },
+  "Lagerstroemia indica": {
+    "description": "Árbol pequeño de corteza lisa que se descama y flores de pétalos ondulados en racimos de verano.",
+    "habitat": "Se cultiva a pleno sol en jardines y arbolado urbano."
+  },
+  "Eucalyptus sp.": {
+    "description": "Árboles de hojas aromáticas. Según la especie cambia la corteza, y sus frutos son cápsulas leñosas.",
+    "habitat": "El género es originario principalmente de Australia. Se planta en parques y cortinas forestales."
+  },
+  "Senegalia praecox": {
+    "description": "Árbol pequeño con aguijones curvos, hojas divididas en folíolos finos y flores claras.",
+    "habitat": "Bosques secos, matorrales y selva pedemontana del noroeste."
+  },
+  "Tecoma stans": {
+    "description": "Arbolito de hojas compuestas y dentadas, con racimos de flores amarillas en forma de trompeta.",
+    "habitat": "Bordes de ríos y caminos y claros de Yungas y bosques de transición."
+  },
+  "Peltophorum dubium": {
+    "description": "Árbol de copa amplia, hojas finamente divididas y flores amarillas en racimos. Sus frutos son vainas aplanadas.",
+    "habitat": "Bosques del noreste argentino. Se cultiva como árbol de sombra en parques."
+  },
+  "Handroanthus ochraceus": {
+    "description": "Árbol de hojas palmadas. Sus flores amarillas, en forma de trompeta, suelen aparecer antes de las hojas.",
+    "habitat": "Selva pedemontana y bajos de la selva montana de Salta y Jujuy."
+  },
+  "Liquidambar styraciflua": {
+    "description": "Hojas estrelladas que enrojecen en otoño y frutos esféricos espinosos. Identificación probable del liquidámbar relevado.",
+    "habitat": "Suelos frescos y húmedos. Se planta como ornamental en parques."
+  },
+  "Schinus areira": {
+    "description": "Árbol de follaje aromático, ramas colgantes y racimos de frutos rosados. Sus hojas tienen folíolos angostos.",
+    "habitat": "Valles secos y piedemonte andino. También se cultiva en parques y veredas."
+  },
+  "Morus sp.": {
+    "description": "Árbol caducifolio de hojas dentadas. En el parque están la mora negra (M. nigra) y la mora blanca (M. alba).",
+    "habitat": "Arboledas y jardines. Las moreras del parque se cultivan por su sombra y frutos."
+  },
+  "Eriobotrya japonica": {
+    "description": "Árbol de hojas grandes, coriáceas y dentadas. Da flores claras agrupadas y frutos amarillos o anaranjados.",
+    "habitat": "Huertas, jardines y otros sitios cultivados de clima templado a subtropical."
+  },
+  "Phytolacca dioica": {
+    "description": "Planta de porte arbóreo con base ensanchada, copa amplia y racimos de flores pequeñas.",
+    "habitat": "Pastizales y bosques abiertos de Sudamérica austral. Frecuente en parques."
+  },
+  "Enterolobium contortisiliquum": {
+    "description": "Árbol de copa ancha y hojas bipinnadas. Sus vainas oscuras se curvan hasta parecer una oreja.",
+    "habitat": "Yungas, bosques ribereños y ambientes chaqueños. Cultivado para sombra."
+  },
+  "Melia azedarach": {
+    "description": "Árbol caducifolio de hojas divididas, flores lilas y frutos amarillos redondos que persisten en las ramas.",
+    "habitat": "Parques, veredas y ambientes abiertos. Puede naturalizarse en sitios alterados."
+  },
+  "Araucaria araucana": {
+    "description": "Conífera de ramas dispuestas en pisos y hojas rígidas y triangulares que cubren las ramas.",
+    "habitat": "Bosques andino-patagónicos. En Salta se cultiva como ornamental."
+  },
+  "Quercus palustris": {
+    "description": "Roble de hojas con lóbulos profundos y puntas finas. El follaje puede enrojecer en otoño.",
+    "habitat": "Suelos húmedos del este de Norteamérica. Cultivado en parques."
+  },
+  "Grevillea robusta": {
+    "description": "Árbol de hojas muy recortadas y envés sedoso. Da racimos de flores doradas a anaranjadas.",
+    "habitat": "Originario del este de Australia. Se cultiva para sombra y en cortinas."
+  },
+  "Pterogyne nitens": {
+    "description": "Árbol de hojas pinnadas, flores amarillentas pequeñas y frutos alados, planos y castaños.",
+    "habitat": "Bosques chaqueños y selva pedemontana del norte argentino."
+  },
+  "Vachellia aroma": {
+    "description": "Árbol espinoso de hojas bipinnadas, flores amarillas en cabezuelas y vainas marcadas entre semillas.",
+    "habitat": "Chaco, piedemonte árido y sitios soleados del noroeste argentino."
   }
 };
