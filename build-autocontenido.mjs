@@ -33,10 +33,12 @@ for (const relativePath of pageImages) {
 
 async function embedMediaManifest(filename) {
   let manifest = await read(filename);
-  const assets = new Set(manifest.match(/assets\/(?:paginas|anfibios|reptiles|mamiferos)\/[\w-]+\.(?:jpg|m4a)/g) || []);
+  const mimeTypes = { jpg: "image/jpeg", png: "image/png", webp: "image/webp",
+    m4a: "audio/mp4", mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav" };
+  const assets = new Set(manifest.match(/assets\/(?:paginas|anfibios|reptiles|mamiferos|aves)\/[\w-]+\.(?:jpg|png|webp|m4a|mp3|ogg|wav)/g) || []);
   for (const asset of assets) {
     const bytes = await readFile(path.join(root, asset));
-    const mimeType = asset.endsWith(".m4a") ? "audio/mp4" : "image/jpeg";
+    const mimeType = mimeTypes[path.extname(asset).slice(1)];
     manifest = manifest.replaceAll(asset, `data:${mimeType};base64,${bytes.toString("base64")}`);
   }
   return manifest;
@@ -56,6 +58,7 @@ const scripts = [
   ["amphibian-media.js", await embedMediaManifest("amphibian-media.js")],
   ["reptile-media.js", await embedMediaManifest("reptile-media.js")],
   ["mammal-media.js", await embedMediaManifest("mammal-media.js")],
+  ["bird-media.js", await embedMediaManifest("bird-media.js")],
   ["app.js", app]
 ];
 

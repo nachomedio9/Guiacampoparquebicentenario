@@ -109,6 +109,8 @@
   const amphibianMedia = window.AMPHIBIAN_MEDIA || {};
   const reptileMedia = window.REPTILE_MEDIA || {};
   const mammalMedia = window.MAMMAL_MEDIA || {};
+  const birdMedia = window.BIRD_MEDIA || {};
+  const localSoundCopies = window.GUIDE_SOUND_COPIES || {};
   const mediaLicenses = {
     cc0: ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
     "cc-by": ["CC BY", "https://creativecommons.org/licenses/by/4.0/"],
@@ -152,12 +154,14 @@
     card.style.setProperty("--category", category.color);
     card.dataset.query = item.taxonQuery;
     card.dataset.category = item.category;
+    card.dataset.scientific = item.scientific;
     if (item.common.length > 24) card.classList.add("long-name");
     if (item.common.length > 32) card.classList.add("very-long-name");
     card.querySelector(".category-glyph").innerHTML = icons[item.category];
     card.querySelector("h3").textContent = item.common;
     card.querySelector(".scientific").textContent = item.scientific;
-    const conservation = window.CONSERVATION_STATUS?.[item.scientific] || { status: "NE", authority: "Sin evaluación global recuperada" };
+    const conservation = window.CONSERVATION_STATUS?.[item.scientific] || birdMedia[item.scientific]?.conservation ||
+      { status: "NE", authority: "Sin evaluación global recuperada" };
     const conservationMark = card.querySelector(".conservation-mark");
     conservationMark.textContent = conservation.status || "NE";
     conservationMark.classList.add(`status-${(conservation.status || "NE").toLowerCase()}`);
@@ -169,7 +173,8 @@
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
     const treePhoto = treePhotos[item.scientific];
-    const media = amphibianMedia[item.scientific] || reptileMedia[item.scientific] || mammalMedia[item.scientific];
+    const media = amphibianMedia[item.scientific] || reptileMedia[item.scientific] ||
+      mammalMedia[item.scientific] || birdMedia[item.scientific];
     const framedPhoto = treePhoto?.tree || media?.photo || framedPhotos[item.scientific];
     if (framedPhoto) {
       photo.src = framedPhoto;
@@ -205,7 +210,7 @@
         setCardSound(card, media.sound, recording.attribution);
       }
     }
-    if (media && item.category !== "mammals") card.dataset.hydrated = "true";
+    if (media?.photo && item.category !== "mammals") card.dataset.hydrated = "true";
     return card;
   }
 
@@ -277,6 +282,7 @@
     addMediaCredits(document.querySelector("#amphibianMediaCredits"), amphibianMedia);
     addMediaCredits(document.querySelector("#reptileMediaCredits"), reptileMedia);
     addMediaCredits(document.querySelector("#mammalMediaCredits"), mammalMedia);
+    addMediaCredits(document.querySelector("#birdMediaCredits"), { ...birdMedia, ...localSoundCopies });
     addCover();
     const openingSize = [1774, 887];
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
@@ -315,6 +321,7 @@
     });
     spiral.replaceChildren(...Array.from({ length: 16 }, () => document.createElement("i")));
     buildIndex();
+    buildBirdSearch();
     render();
   }
 
@@ -332,6 +339,40 @@
       button.innerHTML = `<span>${spread.title}</span><b>${folio}</b>`;
       button.addEventListener("click", () => { closeDrawer(); goTo(index); });
       nav.append(button);
+    });
+  }
+
+  function buildBirdSearch() {
+    const input = document.querySelector("#birdSearch");
+    const results = document.querySelector("#birdSearchResults");
+    const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const pages = new Map();
+    spreads.forEach(({ element }, index) => {
+      for (const card of element.querySelectorAll('.species-card[data-category="birds"]')) {
+        pages.set(card.dataset.scientific, { index, folio: card.closest(".guide-page").querySelector(".page-number").textContent });
+      }
+    });
+    const birds = species.filter(item => item.category === "birds").map(item => ({
+      ...item,
+      searchText: normalize(`${item.common} ${item.scientific}`),
+      ...pages.get(item.scientific)
+    }));
+    input.addEventListener("input", () => {
+      results.replaceChildren();
+      const query = normalize(input.value.trim());
+      if (!query) return;
+      const matches = birds.filter(item => query.split(/\s+/).every(word => item.searchText.includes(word)));
+      if (!matches.length) {
+        results.textContent = "Sin coincidencias.";
+        return;
+      }
+      for (const item of matches) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = `${item.common} · pág. ${item.folio}`;
+        button.addEventListener("click", () => { closeDrawer(); goTo(item.index); });
+        results.append(button);
+      }
     });
   }
 
@@ -457,7 +498,9 @@
       const payload = await response.json();
       const sound = payload.results.flatMap(result => result.sounds || []).find(entry => entry.file_url);
       if (!sound) return;
-      setCardSound(card, sound.file_url, sound.attribution || sound.license_code || "iNaturalist");
+      const localCopy = localSoundCopies[card.dataset.scientific];
+      const url = localCopy?.sourceUrl === sound.file_url ? localCopy.sound : sound.file_url;
+      setCardSound(card, url, sound.attribution || sound.license_code || "iNaturalist");
       if (book.contains(card)) fitFieldNotes();
     } catch (error) { /* Sin referencia sonora: el botón permanece oculto. */ }
   }
@@ -476,6 +519,35 @@
     button.hidden = false;
   }
 
+  const amplifiedAudio = new WeakMap();
+  let soundContext;
+
+  function amplifySound(audio) {
+    if (!amplifiedAudio.has(audio)) {
+      amplifiedAudio.set(audio, connectSoundGain(audio).catch(() => {}));
+    }
+    return amplifiedAudio.get(audio);
+  }
+
+  async function connectSoundGain(audio) {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    soundContext ||= new Context();
+    await soundContext.resume();
+    const url = new URL(audio.src);
+    if (url.origin !== location.origin && url.protocol !== "data:" && url.protocol !== "blob:") {
+      // MediaElementSource would suppress cross-origin audio without CORS permission.
+      // A readable response can be played safely through the same gain node.
+      const response = await fetch(url, { signal: AbortSignal.timeout(3500) });
+      if (!response.ok) return;
+      audio.src = URL.createObjectURL(await response.blob());
+    }
+    const source = soundContext.createMediaElementSource(audio);
+    const gain = soundContext.createGain();
+    gain.gain.value = 3;
+    source.connect(gain).connect(soundContext.destination);
+  }
+
   async function toggleSound(card) {
     const audio = card.querySelector("audio");
     const button = card.querySelector(".sound-button");
@@ -483,6 +555,8 @@
     if (audio.paused) {
       document.querySelectorAll("audio").forEach(other => { if (other !== audio) other.pause(); });
       try {
+        await amplifySound(audio);
+        if (!book.contains(card)) return;
         await audio.play();
       } catch {
         button.title = "No se pudo reproducir el sonido";
@@ -501,6 +575,7 @@
   document.querySelector("#closeIndex").addEventListener("click", closeDrawer);
   scrim.addEventListener("click", closeDrawer);
   window.addEventListener("keydown", event => {
+    if (event.target instanceof HTMLInputElement && event.key !== "Escape") return;
     if (event.key === "ArrowRight") goTo(currentSpread + 1, "next");
     if (event.key === "ArrowLeft") goTo(currentSpread - 1, "prev");
     if (event.key === "Escape") closeDrawer();

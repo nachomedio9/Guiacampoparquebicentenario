@@ -76,6 +76,12 @@ button{font:inherit}
 }
 .species-copy section p{display:block;flex:none;font-size:1.25cqw;line-height:1.08;overflow:visible}
 .photo-credits{padding:.75rem 0;font-size:.9rem;line-height:1.4}
+.bird-search{margin:18px 0;color:var(--deep)}
+.bird-search label{display:block;margin-bottom:5px;font-weight:800}
+.bird-search input{width:100%;padding:8px 10px;border:1px solid #a9c5ad;border-radius:5px;background:white;color:var(--ink);font:inherit}
+#birdSearchResults{display:grid;gap:3px;max-height:15rem;overflow:auto;margin-top:5px}
+#birdSearchResults button{border:0;padding:7px 10px;background:#e4f0df;color:var(--deep);text-align:left;font:inherit;cursor:pointer}
+#birdSearchResults button:hover,#birdSearchResults button:focus-visible{background:#cfe5d1}
 .html-spiral{position:absolute;z-index:24;inset:3% auto 3% 48%;width:4%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 .html-spiral::before{content:"";position:absolute;left:45%;top:-3%;width:10%;height:106%;background:linear-gradient(90deg,#5e6460,#fff 48%,#626862);box-shadow:0 0 .4cqw #0007}
 .html-spiral i,.top-ring{

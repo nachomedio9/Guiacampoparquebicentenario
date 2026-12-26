@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=anfibios-10">
+  <link rel="stylesheet" href="styles.css?v=aves-13">
 </head>
 <body>
   <header class="reader-bar">
@@ -31,6 +31,11 @@
   <aside class="drawer" id="indexDrawer" aria-hidden="true">
     <div class="drawer-head"><div><small>GUÍA DE CAMPO</small><h2>CONTENIDO</h2></div><button id="closeIndex" type="button" aria-label="Cerrar">×</button></div>
     <nav id="spreadIndex"></nav>
+    <div class="bird-search">
+      <label for="birdSearch">Buscar un ave</label>
+      <input id="birdSearch" type="search" placeholder="Nombre común o científico" autocomplete="off">
+      <div id="birdSearchResults" aria-live="polite"></div>
+    </div>
     <details class="photo-credits">
       <summary>Créditos fotográficos</summary>
       <p>Chajá: <a href="https://commons.wikimedia.org/wiki/File:Ejemplar_de_Chaj%C3%A1_(Chauna_torquata),_en_su_h%C3%A1bitat_pampeano._Uruguay,_2020.jpg">Enrique Manuel González González</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
@@ -57,6 +62,11 @@
     <details class="photo-credits">
       <summary>Mamíferos · créditos fotográficos</summary>
       <ul id="mammalMediaCredits"></ul>
+    </details>
+    <details class="photo-credits">
+      <summary>Aves · fuentes, fotos y grabaciones</summary>
+      <p>Selección basada en el <a href="https://ebird.org/hotspot/L3538699/illustrated-checklist">listado ilustrado del parque</a> y la <a href="https://ebird.org/region/L3538699/bird-list">lista histórica de eBird</a>. Nombres de referencia de <a href="https://avesargentinas.org.ar/checklist-de-las-aves-argentinas">Aves Argentinas</a>.</p>
+      <ul id="birdMediaCredits"></ul>
     </details>
     <div class="conservation-legend">
       <b>ESTADO DE CONSERVACIÓN</b>
@@ -87,14 +97,15 @@
       <audio preload="none"></audio>
     </article>
   </template>
-  <script src="species-data.js?v=mamiferos-12"></script>
+  <script src="species-data.js?v=aves-13"></script>
   <script src="conservation-data.js?v=mamiferos-12"></script>
-  <script src="conservation-overrides.js?v=mamiferos-12"></script>
-  <script src="fichas-csv.js?v=mamiferos-12"></script>
+  <script src="conservation-overrides.js?v=aves-13"></script>
+  <script src="fichas-csv.js?v=aves-13"></script>
   <script src="tree-photos.js?v=arboles-7"></script>
   <script src="amphibian-media.js?v=anfibios-8"></script>
   <script src="reptile-media.js?v=reptiles-11"></script>
   <script src="mammal-media.js?v=mamiferos-12"></script>
-  <script src="app.js?v=mamiferos-12"></script>
+  <script src="bird-media.js?v=aves-13"></script>
+  <script src="app.js?v=aves-13"></script>
 </body>
 </html>
