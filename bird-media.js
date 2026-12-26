@@ -751,22 +751,6 @@ window.BIRD_MEDIA = {
     "photo": "assets/aves/andgul1.jpg",
     "sound": "assets/aves/andgul1.m4a"
   },
-  "Phoenicopterus chilensis": {
-    "credits": [
-      {
-        "role": "Foto",
-        "attribution": "(c) datadan, some rights reserved (CC BY)",
-        "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/68240408"
-      }
-    ],
-    "conservation": {
-      "status": "NT",
-      "authority": "IUCN Red List",
-      "url": "https://www.iucnredlist.org/species/22697365/132068236"
-    },
-    "photo": "assets/aves/chifla1.jpg"
-  },
   "Rollandia rolland": {
     "credits": [
       {
@@ -1041,22 +1025,6 @@ window.BIRD_MEDIA = {
       "url": "https://www.iucnredlist.org/species/22697001/163802666"
     },
     "photo": "assets/aves/cocher1.jpg"
-  },
-  "Vultur gryphus": {
-    "credits": [
-      {
-        "role": "Foto",
-        "attribution": "(c) Sebastian Serna Muñoz, some rights reserved (CC BY)",
-        "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/18386019"
-      }
-    ],
-    "conservation": {
-      "status": "VU",
-      "authority": "IUCN Red List",
-      "url": "https://www.iucnredlist.org/species/22697641/181325230"
-    },
-    "photo": "assets/aves/andcon1.jpg"
   },
   "Coragyps atratus": {
     "credits": [

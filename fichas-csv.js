@@ -483,10 +483,6 @@ window.GUIDE_FIELD_NOTES = {
     "description": "Gaviota de alas claras con puntas negras. En época reproductiva el adulto desarrolla un capucho oscuro.",
     "habitat": "Lagunas y otros cuerpos de agua interiores, principalmente andinos."
   },
-  "Phoenicopterus chilensis": {
-    "description": "Ave alta y rosada, de cuello largo y pico curvado. Tiene patas grisáceas con articulaciones rosadas.",
-    "habitat": "Lagunas amplias y poco profundas, salobres o de agua dulce."
-  },
   "Rollandia rolland": {
     "description": "Buceador pequeño. En plumaje reproductivo tiene cabeza oscura y penachos blancos detrás de los ojos.",
     "habitat": "Lagunas y bañados con vegetación acuática y sectores de agua abierta."
@@ -546,10 +542,6 @@ window.GUIDE_FIELD_NOTES = {
   "Ardea cocoi": {
     "description": "Garza alta, gris y blanca, con corona negra y pico largo. Pesca quieta o avanzando lentamente en aguas bajas.",
     "habitat": "Ríos, lagunas, bañados y orillas con buena visibilidad."
-  },
-  "Vultur gryphus": {
-    "description": "Ave planeadora enorme. El adulto tiene collar blanco y paneles alares blancos. Busca carroña desde el aire.",
-    "habitat": "Sierras y cordilleras con corrientes ascendentes y espacios abiertos."
   },
   "Coragyps atratus": {
     "description": "Carroñero negro con cabeza desnuda y cola corta. En vuelo muestra parches claros cerca de las puntas alares.",
