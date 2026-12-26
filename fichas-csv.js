@@ -115,13 +115,17 @@ window.GUIDE_FIELD_NOTES = {
     "description": "60–100 cm. Víbora venenosa de cuerpo robusto y manchas oscuras laterales. Suele esperar inmóvil a roedores y otras presas pequeñas.",
     "habitat": "Pastizales, bordes de bosques y matorrales chaqueños, además de ambientes rurales del centro y norte argentino."
   },
+  "Didelphis albiventris": {
+    "description": "Unos 70 cm, incluida la cola. Marsupial nocturno, de cara clara con manchas oscuras, orejas claras y cola prensil. Trepa con facilidad.",
+    "habitat": "Bosques abiertos, matorrales y bordes de cursos de agua. También usa jardines y otros ambientes urbanos con refugio."
+  },
   "Lepus europaeus": {
     "description": "48–70 cm. Liebre introducida, de orejas largas y patas posteriores fuertes. Es herbívora y suele alimentarse al atardecer y de noche.",
     "habitat": "Pastizales, estepas y terrenos agropecuarios abiertos, con amplia distribución en Argentina."
   },
-  "Lycalopex grisea": {
-    "description": "42–68 cm. Zorro de pelaje grisáceo, orejas grandes y cola tupida. Consume roedores, insectos, frutos y carroña según la disponibilidad.",
-    "habitat": "Estepas, matorrales y otros ambientes abiertos de Sudamérica austral. La identidad y presencia en el parque requieren confirmación."
+  "Lycalopex gymnocerca": {
+    "description": "53–70 cm, sin la cola. Tiene dorso gris jaspeado, orejas y patas de tonos ocres y cola tupida de punta oscura. Es omnívoro.",
+    "habitat": "Pastizales, matorrales y bosques abiertos. También frecuenta bordes de cultivos y otros ambientes modificados del centro y norte argentino."
   },
   "Theristicus caudatus": {
     "description": "70–76 cm. Ibis grande, de pico largo curvo y cuello claro. Camina sobre el suelo y lo sondea en busca de invertebrados.",

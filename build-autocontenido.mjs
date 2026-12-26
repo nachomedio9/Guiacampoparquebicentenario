@@ -33,7 +33,7 @@ for (const relativePath of pageImages) {
 
 async function embedMediaManifest(filename) {
   let manifest = await read(filename);
-  const assets = new Set(manifest.match(/assets\/(?:paginas|anfibios|reptiles)\/[\w-]+\.(?:jpg|m4a)/g) || []);
+  const assets = new Set(manifest.match(/assets\/(?:paginas|anfibios|reptiles|mamiferos)\/[\w-]+\.(?:jpg|m4a)/g) || []);
   for (const asset of assets) {
     const bytes = await readFile(path.join(root, asset));
     const mimeType = asset.endsWith(".m4a") ? "audio/mp4" : "image/jpeg";
@@ -55,6 +55,7 @@ const scripts = [
   ["tree-photos.js", await embedMediaManifest("tree-photos.js")],
   ["amphibian-media.js", await embedMediaManifest("amphibian-media.js")],
   ["reptile-media.js", await embedMediaManifest("reptile-media.js")],
+  ["mammal-media.js", await embedMediaManifest("mammal-media.js")],
   ["app.js", app]
 ];
 

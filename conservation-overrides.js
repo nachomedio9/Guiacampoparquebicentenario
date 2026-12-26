@@ -42,6 +42,12 @@ Object.assign(window.CONSERVATION_STATUS, {
   },
   "Philodryas varia": {
     status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/177438/61320187"
+  },
+  "Didelphis albiventris": {
+    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/40489/197310863"
+  },
+  "Lycalopex gymnocerca": {
+    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/6928/85371194"
   }
 });
 window.CONSERVATION_STATUS["Acer saccharinum"] = {

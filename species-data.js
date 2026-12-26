@@ -15,7 +15,7 @@ window.GUIDE_CONFIG = {
   categories: {
     amphibians: { label: "Anfibios", color: "#087d87", icon: "frog", habitat: "Laguna, bordes húmedos y sectores con vegetación baja." },
     reptiles: { label: "Reptiles", color: "#b57a00", icon: "lizard", habitat: "Pastizales, bordes soleados, suelo suelto y refugios." },
-    mammals: { label: "Mamíferos", color: "#8b2855", icon: "mammal", habitat: "Áreas abiertas, pastizales y bordes tranquilos del parque." },
+    mammals: { label: "Mamíferos", color: "#8b2855", icon: "mammal", habitat: "Áreas abiertas, pastizales y bordes tranquilos del parque.", coverSpecies: "Lepus europaeus" },
     birds: { label: "Aves", color: "#4c7a12", icon: "bird", habitat: "Laguna, arboledas, pastizales y áreas abiertas, según la especie." },
     flora: { label: "Flora arbórea", color: "#238a32", icon: "tree", habitat: "Sectores forestados y jardines; ubicación exacta por relevar." }
   }
@@ -78,12 +78,11 @@ window.SPECIES = [
   S("reptiles", "Yarará chica", "Bothrops diporus", 60, 100, { compare: "person" }),
 
   // MAMÍFEROS
+  S("mammals", "Comadreja overa", "Didelphis albiventris", null, 70),
   S("mammals", "Liebre europea", "Lepus europaeus", 48, 70, {
     origin: "introduced", description: "Especie introducida. Ficha de identificación y distribución local en preparación."
   }),
-  S("mammals", "Zorro gris", "Lycalopex grisea", 42, 68, {
-    taxonQuery: "Lycalopex grisea", taxonNote: "Mammal Diversity Database acepta Lycalopex grisea; otras fuentes mantienen L. griseus."
-  }),
+  S("mammals", "Zorro gris pampeano", "Lycalopex gymnocerca", 53, 70),
 
   // AVES
   S("birds", "Bandurria boreal", "Theristicus caudatus", 70, 76),

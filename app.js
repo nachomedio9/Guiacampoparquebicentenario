@@ -108,6 +108,7 @@
 
   const amphibianMedia = window.AMPHIBIAN_MEDIA || {};
   const reptileMedia = window.REPTILE_MEDIA || {};
+  const mammalMedia = window.MAMMAL_MEDIA || {};
   const mediaLicenses = {
     cc0: ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
     "cc-by": ["CC BY", "https://creativecommons.org/licenses/by/4.0/"],
@@ -168,7 +169,7 @@
     photo.alt = item.common;
     photo.src = placeholderSvg(item.category, item.common);
     const treePhoto = treePhotos[item.scientific];
-    const media = amphibianMedia[item.scientific] || reptileMedia[item.scientific];
+    const media = amphibianMedia[item.scientific] || reptileMedia[item.scientific] || mammalMedia[item.scientific];
     const framedPhoto = treePhoto?.tree || media?.photo || framedPhotos[item.scientific];
     if (framedPhoto) {
       photo.src = framedPhoto;
@@ -195,7 +196,7 @@
     const note = card.querySelector(".taxon-note");
     if (item.taxonNote) { note.hidden = false; note.textContent = item.taxonNote; }
     const soundButton = card.querySelector(".sound-button");
-    if (item.category === "reptiles" || item.category === "flora" || (media && !media.sound)) {
+    if (item.category === "reptiles" || item.category === "flora" || (amphibianMedia[item.scientific] && !media.sound)) {
       soundButton.remove();
     } else {
       soundButton.addEventListener("click", () => toggleSound(card));
@@ -204,7 +205,7 @@
         setCardSound(card, media.sound, recording.attribution);
       }
     }
-    if (media) card.dataset.hydrated = "true";
+    if (media && item.category !== "mammals") card.dataset.hydrated = "true";
     return card;
   }
 
@@ -241,7 +242,8 @@
     config.categoryOrder.forEach(categoryKey => {
       const category = config.categories[categoryKey];
       const group = species.filter(item => item.category === categoryKey);
-      pages.push({ element: categoryOpener(categoryKey, group[0]), title: category.label, slug: categoryKey, cover: true });
+      const coverSpecies = group.find(item => item.scientific === category.coverSpecies) || group[0];
+      pages.push({ element: categoryOpener(categoryKey, coverSpecies), title: category.label, slug: categoryKey, cover: true });
       for (let cursor = 0; cursor < group.length; cursor += 2) {
         pages.push({ element: speciesPage("pending", categoryKey, group.slice(cursor, cursor + 2)), title: category.label, slug: `${categoryKey}-${cursor}`, cover: false });
       }
@@ -274,6 +276,7 @@
     addMediaCredits(document.querySelector("#treePhotoCredits"), treePhotos);
     addMediaCredits(document.querySelector("#amphibianMediaCredits"), amphibianMedia);
     addMediaCredits(document.querySelector("#reptileMediaCredits"), reptileMedia);
+    addMediaCredits(document.querySelector("#mammalMediaCredits"), mammalMedia);
     addCover();
     const openingSize = [1774, 887];
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
