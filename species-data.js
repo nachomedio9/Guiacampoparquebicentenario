@@ -13,11 +13,11 @@ window.GUIDE_CONFIG = {
   lastTaxonomyReview: "2026-12-22",
   categoryOrder: ["amphibians", "reptiles", "mammals", "birds", "flora"],
   categories: {
-    amphibians: { label: "Anfibios", color: "#087d87", icon: "frog", habitat: "Laguna, bordes húmedos y sectores con vegetación baja." },
-    reptiles: { label: "Reptiles", color: "#b57a00", icon: "lizard", habitat: "Pastizales, bordes soleados, suelo suelto y refugios." },
-    mammals: { label: "Mamíferos", color: "#8b2855", icon: "mammal", habitat: "Áreas abiertas, pastizales y bordes tranquilos del parque.", coverSpecies: "Lepus europaeus" },
-    birds: { label: "Aves", color: "#4c7a12", icon: "bird", habitat: "Laguna, arboledas, pastizales y áreas abiertas, según la especie." },
-    flora: { label: "Flora arbórea", color: "#238a32", icon: "tree", habitat: "Sectores forestados y jardines; ubicación exacta por relevar." }
+    amphibians: { label: "Anfibios", color: "#015f60", icon: "frog", habitat: "Laguna, bordes húmedos y sectores con vegetación baja." },
+    reptiles: { label: "Reptiles", color: "#8e6a02", icon: "lizard", habitat: "Pastizales, bordes soleados, suelo suelto y refugios." },
+    mammals: { label: "Mamíferos", color: "#6f1c37", icon: "mammal", habitat: "Áreas abiertas, pastizales y bordes tranquilos del parque.", coverSpecies: "Lepus europaeus" },
+    birds: { label: "Aves", color: "#3f6902", icon: "bird", habitat: "Laguna, arboledas, pastizales y áreas abiertas, según la especie." },
+    flora: { label: "Flora arbórea", color: "#318310", icon: "tree", habitat: "Sectores forestados y jardines; ubicación exacta por relevar." }
   }
 };
 
