@@ -48,6 +48,8 @@ button{font:inherit}
 .park-walk-grass{--category:#3f6902}
 .park-walk-floral{--category:#8e6a02}
 .park-walk-card img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.park-walk-water img{filter:brightness(1.13) contrast(1.04) saturate(1.09)}
+.park-walk-floral img{object-position:50% 44%;filter:brightness(1.07) saturate(.97)}
 .park-walk-copy{display:flex;flex-direction:column;justify-content:center;gap:.55cqw;padding:.55cqw .85cqw}
 .park-walk-copy h3{
   display:flex;align-items:center;gap:.5cqw;margin:0;padding:.43cqw 1.5cqw .44cqw .64cqw;

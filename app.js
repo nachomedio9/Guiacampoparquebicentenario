@@ -110,7 +110,7 @@
       <h2>Recorrer el parque</h2>
       <div class="park-walk-cards">
         <section class="park-walk-card park-walk-water">
-          <img src="assets/paginas/recorrer-laguna-aerea.jpg" alt="Vista aérea de la laguna y los senderos que la bordean">
+          <img src="assets/paginas/recorrer-laguna-orilla.jpg" alt="Un ave en el agua de la laguna, entre bancos de vegetación">
           <div class="park-walk-copy">
             <h3 class="category-banner">
               <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 8c7-7 14 7 21 0s14 7 21 0M3 18c7-7 14 7 21 0s14 7 21 0M3 28c7-7 14 7 21 0s14 7 21 0"/></svg>
@@ -120,14 +120,14 @@
           </div>
         </section>
         <section class="park-walk-card park-walk-floral">
-          <img src="assets/paginas/recorrer-rosas-rojas.jpg" alt="Rosas rojas en flor, foto de referencia">
+          <img src="assets/paginas/recorrer-rosas-del-paseo.jpg" alt="Rosas en flor en el Paseo Floral">
           <div class="park-walk-copy">
             <h3 class="category-banner">${icons.flora} Paseo Floral</h3>
             <p><strong>Buscá los canteros del sector norte.</strong> Fijate qué plantas están en flor y qué insectos las visitan.</p>
           </div>
         </section>
         <section class="park-walk-card park-walk-grass">
-          <img src="assets/paginas/recorrer-pastizal.jpg" alt="Pastos altos con espigas, imagen de referencia del pastizal">
+          <img src="assets/paginas/recorrer-pastizal-y-bosque.jpg" alt="Pastizal y arboleda del Parque Nacional Campos del Tuyú, foto de referencia">
           <div class="park-walk-copy">
             <h3 class="category-banner">
               <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 33C24 20 18 10 12 5c2 10 2 17 3 28M24 33c1-13 5-21 12-28-1 9-3 17-4 28M15 33C12 24 8 19 3 16c3 7 4 12 5 17m24 0c4-9 8-14 13-17-3 7-4 12-5 17M7 33h34"/></svg>
