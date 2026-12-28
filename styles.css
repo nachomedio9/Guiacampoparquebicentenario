@@ -26,6 +26,40 @@ button{font:inherit}
   display:block;width:100%;height:95%;padding-right:1%;
   object-fit:contain;object-position:top left;
 }
+.park-walk{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.1cqw;
+  padding:1.4cqw 2.8cqw 3.2cqw 1.55cqw;
+  background:#edf5e9;color:var(--deep);
+}
+.park-walk h2{
+  margin:0;padding:.65cqw 3.8cqw .65cqw 1.35cqw;
+  background:var(--deep);color:#fff;
+  clip-path:polygon(0 0,100% 0,94% 100%,0 100%);justify-self:start;
+  font:italic 800 3.45cqw/1 "Barlow Condensed","Arial Narrow",sans-serif;
+  text-transform:uppercase;
+}
+.park-walk-cards{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1cqw}
+.park-walk-card{
+  display:grid;grid-template-columns:34% minmax(0,1fr);
+  background:#e0eedc;border:.2cqw solid #fff;border-radius:.85cqw;
+  overflow:hidden;box-shadow:0 .12cqw .35cqw #17352726;min-height:0;
+}
+.park-walk-water{--category:#015f60}
+.park-walk-birds{--category:#3f6902}
+.park-walk-floral{--category:#8e6a02}
+.park-walk-card img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.park-walk-copy{display:flex;flex-direction:column;justify-content:center;gap:.55cqw;padding:.55cqw .85cqw}
+.park-walk-copy h3{
+  display:flex;align-items:center;gap:.5cqw;margin:0;padding:.43cqw 1.5cqw .44cqw .64cqw;
+  font:italic 800 2.35cqw/1 "Barlow Condensed","Arial Narrow",sans-serif;
+}
+.park-walk-copy h3 svg{width:2.25cqw;height:1.8cqw;flex:none}
+.park-walk-copy p{margin:0;font:500 1.64cqw/1.13 "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+.park-walk-map-note{
+  display:flex;align-items:center;justify-content:space-between;gap:1cqw;
+  margin:0;padding:.8cqw 1.1cqw;background:var(--deep);color:#fff;border-radius:.45cqw;
+  font:700 1.7cqw/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
 .illustrated-index-folio{
   position:absolute;z-index:5;top:calc(13.7% + var(--row) * 10.73%);left:75.5%;
   width:16%;height:7.2%;padding:0;border:0;color:var(--deep);

@@ -82,24 +82,66 @@
   function addIllustratedSpread(title, slug, src, dimensions, leaves) {
     const element = document.createElement("article");
     element.className = "dynamic-spread illustrated-spread";
-    leaves.forEach(([label, x, y, width, height, unnumbered, fullImage], index) => {
+    leaves.forEach(([label, x, y, width, height, unnumbered], index) => {
       const leaf = page(index === 0 ? "left" : "right", null, unnumbered);
       leaf.classList.add("illustrated-leaf");
       if (unnumbered) leaf.classList.add("back-cover");
       const image = document.createElement("img");
-      image.src = fullImage || src;
+      image.src = src;
       image.alt = label;
-      image.className = fullImage ? "leaf-art-full" : "leaf-art";
-      if (!fullImage) {
-        image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
-        image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
-        image.style.setProperty("--source-left", `${-x / width * 100}%`);
-        image.style.setProperty("--source-top", `${-y / height * 100}%`);
-      }
+      image.className = "leaf-art";
+      image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
+      image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
+      image.style.setProperty("--source-left", `${-x / width * 100}%`);
+      image.style.setProperty("--source-top", `${-y / height * 100}%`);
       leaf.querySelector(".page-content").append(image);
       element.append(leaf);
     });
     spreads.push({ title, slug, kind: "dynamic", element });
+  }
+
+  function addParkWalkSpread() {
+    const element = document.createElement("article");
+    element.className = "dynamic-spread illustrated-spread";
+    const left = page("left");
+    const content = left.querySelector(".page-content");
+    content.classList.add("park-walk");
+    content.innerHTML = `
+      <h2>Recorrer el parque</h2>
+      <div class="park-walk-cards">
+        <section class="park-walk-card park-walk-water">
+          <img src="assets/paginas/recorrer-laguna.jpg" alt="Vista aérea de la laguna y su borde de vegetación">
+          <div class="park-walk-copy">
+            <h3 class="category-banner">
+              <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 8c7-7 14 7 21 0s14 7 21 0M3 18c7-7 14 7 21 0s14 7 21 0M3 28c7-7 14 7 21 0s14 7 21 0"/></svg>
+              Laguna y humedal
+            </h3>
+            <p><strong>Ubicá la laguna en el mapa.</strong> Desde los caminos, mirá las aves acuáticas y la vegetación de las orillas.</p>
+          </div>
+        </section>
+        <section class="park-walk-card park-walk-birds">
+          <img src="assets/paginas/recorrer-aves.jpg" alt="Vista aérea del sendero al oeste de la laguna">
+          <div class="park-walk-copy">
+            <h3 class="category-banner">${icons.birds} Sendero de las Aves</h3>
+            <p><strong>Seguí el trazado punteado junto a la laguna.</strong> Hacé pausas para escuchar y mirar entre los árboles y hacia el agua.</p>
+          </div>
+        </section>
+        <section class="park-walk-card park-walk-floral">
+          <img src="assets/paginas/recorrer-floral.jpg" alt="Vista aérea de los canteros rectangulares del Paseo Floral">
+          <div class="park-walk-copy">
+            <h3 class="category-banner">${icons.flora} Paseo Floral</h3>
+            <p><strong>Buscá los canteros del sector norte.</strong> Fijate qué plantas están en flor y qué insectos las visitan.</p>
+          </div>
+        </section>
+      </div>
+      <p class="park-walk-map-note">Ubicá estos lugares en el mapa de la página 06 <span aria-hidden="true">→</span></p>
+    `;
+
+    const right = page("right");
+    right.classList.add("illustrated-leaf");
+    right.querySelector(".page-content").innerHTML = '<img class="leaf-art-full" src="assets/paginas/04_mapa_ilustrativo_lectura.png" alt="Mapa ilustrativo del Parque del Bicentenario. Mapa orientativo sin escala.">';
+    element.append(left, right);
+    spreads.push({ title: "Mapa y rutas ilustrativas", slug: "mapa", kind: "dynamic", element });
   }
 
   function page(side, categoryKey, unnumbered = false) {
@@ -333,11 +375,7 @@
     addIllustratedSpread("Introducción y ubicación", "introduccion", "assets/paginas/03_introduccion_ubicacion.png", openingSize, [
       ["Introducción", 8, 89, 838, 793], ["Dónde estamos", 927, 89, 839, 793]
     ]);
-    addIllustratedSpread("Mapa y rutas ilustrativas", "mapa", "assets/paginas/04_mapa_rutas.png", openingSize, [
-      ["Recorrer el parque", 14, 12, 831, 860],
-      ["Mapa ilustrativo del Parque del Bicentenario. Mapa orientativo sin escala.", 0, 0, 0, 0, false,
-        "assets/paginas/04_mapa_ilustrativo_lectura.png"]
-    ]);
+    addParkWalkSpread();
     addIllustratedSpread("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png", openingSize, [
       ["Ambientes del parque", 12, 12, 833, 861], ["Cuándo observar", 929, 12, 830, 861]
     ]);
