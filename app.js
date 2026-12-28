@@ -107,7 +107,7 @@
     const content = left.querySelector(".page-content");
     content.classList.add("park-walk");
     content.innerHTML = `
-      <h2>Recorrer el parque</h2>
+      <header class="park-spread-heading"><h2>Recorrer el parque</h2></header>
       <div class="park-walk-cards">
         <section class="park-walk-card park-walk-water">
           <img src="assets/paginas/recorrer-laguna-orilla.jpg" alt="Un ave en el agua de la laguna, entre bancos de vegetación">
@@ -142,7 +142,16 @@
 
     const right = page("right");
     right.classList.add("illustrated-leaf");
-    right.querySelector(".page-content").innerHTML = '<img class="leaf-art-full" src="assets/paginas/04_mapa_ilustrativo_lectura.png" alt="Mapa ilustrativo del Parque del Bicentenario. Mapa orientativo sin escala.">';
+    const mapContent = right.querySelector(".page-content");
+    mapContent.classList.add("park-map");
+    mapContent.innerHTML = `
+      <header class="park-spread-heading"><h2>Mapa ilustrativo</h2></header>
+      <p class="park-map-subtitle">Parque del Bicentenario · Salta</p>
+      <div class="park-map-image">
+        <img src="assets/paginas/04_mapa_ilustrativo_lectura.png" alt="Mapa orientativo del Parque del Bicentenario. Sin escala.">
+        <span class="park-map-north" role="img" aria-label="Norte hacia arriba">N</span>
+      </div>
+    `;
     element.append(left, right);
     spreads.push({ title: "Mapa y rutas ilustrativas", slug: "mapa", kind: "dynamic", element });
   }
