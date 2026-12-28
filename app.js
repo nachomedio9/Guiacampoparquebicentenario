@@ -110,27 +110,30 @@
       <h2>Recorrer el parque</h2>
       <div class="park-walk-cards">
         <section class="park-walk-card park-walk-water">
-          <img src="assets/paginas/recorrer-laguna.jpg" alt="Vista aérea de la laguna y su borde de vegetación">
+          <img src="assets/paginas/recorrer-laguna-aerea.jpg" alt="Vista aérea de la laguna y los senderos que la bordean">
           <div class="park-walk-copy">
             <h3 class="category-banner">
               <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 8c7-7 14 7 21 0s14 7 21 0M3 18c7-7 14 7 21 0s14 7 21 0M3 28c7-7 14 7 21 0s14 7 21 0"/></svg>
-              Laguna y humedal
+              Laguna y paseo de aves
             </h3>
-            <p><strong>Ubicá la laguna en el mapa.</strong> Desde los caminos, mirá las aves acuáticas y la vegetación de las orillas.</p>
-          </div>
-        </section>
-        <section class="park-walk-card park-walk-birds">
-          <img src="assets/paginas/recorrer-aves.jpg" alt="Vista aérea del sendero al oeste de la laguna">
-          <div class="park-walk-copy">
-            <h3 class="category-banner">${icons.birds} Sendero de las Aves</h3>
-            <p><strong>Seguí el trazado punteado junto a la laguna.</strong> Hacé pausas para escuchar y mirar entre los árboles y hacia el agua.</p>
+            <p><strong>Seguí el Sendero de las Aves junto a la laguna.</strong> Mirá la vegetación de la orilla y hacé pausas para escuchar a las aves.</p>
           </div>
         </section>
         <section class="park-walk-card park-walk-floral">
-          <img src="assets/paginas/recorrer-floral.jpg" alt="Vista aérea de los canteros rectangulares del Paseo Floral">
+          <img src="assets/paginas/recorrer-rosas-rojas.jpg" alt="Rosas rojas en flor, foto de referencia">
           <div class="park-walk-copy">
             <h3 class="category-banner">${icons.flora} Paseo Floral</h3>
             <p><strong>Buscá los canteros del sector norte.</strong> Fijate qué plantas están en flor y qué insectos las visitan.</p>
+          </div>
+        </section>
+        <section class="park-walk-card park-walk-grass">
+          <img src="assets/paginas/recorrer-pastizal.jpg" alt="Pastos altos con espigas, imagen de referencia del pastizal">
+          <div class="park-walk-copy">
+            <h3 class="category-banner">
+              <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 33C24 20 18 10 12 5c2 10 2 17 3 28M24 33c1-13 5-21 12-28-1 9-3 17-4 28M15 33C12 24 8 19 3 16c3 7 4 12 5 17m24 0c4-9 8-14 13-17-3 7-4 12-5 17M7 33h34"/></svg>
+              Pastizal y bosque nativo
+            </h3>
+            <p><strong>Buscá el Bosquecillo natural en el mapa.</strong> Desde el camino, mirá cómo cambian la vegetación y las aves entre los pastos y los árboles.</p>
           </div>
         </section>
       </div>
