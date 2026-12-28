@@ -116,7 +116,7 @@
               <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 8c7-7 14 7 21 0s14 7 21 0M3 18c7-7 14 7 21 0s14 7 21 0M3 28c7-7 14 7 21 0s14 7 21 0"/></svg>
               Laguna y paseo de aves
             </h3>
-            <p><strong>Seguí el Sendero de las Aves junto a la laguna.</strong> Mirá la vegetación de la orilla y hacé pausas para escuchar a las aves.</p>
+            <p><strong>Seguí el Sendero de las Aves junto a la laguna.</strong> Mirá la vegetación de la orilla y hacé pausas para escuchar a las aves y a los anfibios del parque.</p>
           </div>
         </section>
         <section class="park-walk-card park-walk-floral">
