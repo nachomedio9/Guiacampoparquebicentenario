@@ -14,6 +14,7 @@ const pageImages = [
   "assets/paginas/02_como_usar_indice.png",
   "assets/paginas/03_introduccion_ubicacion.png",
   "assets/paginas/04_mapa_rutas.png",
+  "assets/paginas/04_mapa_ilustrativo_aprobado.png",
   "assets/paginas/05_ambientes_observar.png",
   "assets/paginas/99_registro_fuentes_contratapa.png",
   "assets/paginas/chaja.jpg",

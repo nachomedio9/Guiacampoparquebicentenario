@@ -82,18 +82,20 @@
   function addIllustratedSpread(title, slug, src, dimensions, leaves) {
     const element = document.createElement("article");
     element.className = "dynamic-spread illustrated-spread";
-    leaves.forEach(([label, x, y, width, height, unnumbered], index) => {
+    leaves.forEach(([label, x, y, width, height, unnumbered, fullImage], index) => {
       const leaf = page(index === 0 ? "left" : "right", null, unnumbered);
       leaf.classList.add("illustrated-leaf");
       if (unnumbered) leaf.classList.add("back-cover");
       const image = document.createElement("img");
-      image.src = src;
+      image.src = fullImage || src;
       image.alt = label;
-      image.className = "leaf-art";
-      image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
-      image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
-      image.style.setProperty("--source-left", `${-x / width * 100}%`);
-      image.style.setProperty("--source-top", `${-y / height * 100}%`);
+      image.className = fullImage ? "leaf-art-full" : "leaf-art";
+      if (!fullImage) {
+        image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
+        image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
+        image.style.setProperty("--source-left", `${-x / width * 100}%`);
+        image.style.setProperty("--source-top", `${-y / height * 100}%`);
+      }
       leaf.querySelector(".page-content").append(image);
       element.append(leaf);
     });
@@ -332,7 +334,9 @@
       ["Introducción", 8, 89, 838, 793], ["Dónde estamos", 927, 89, 839, 793]
     ]);
     addIllustratedSpread("Mapa y rutas ilustrativas", "mapa", "assets/paginas/04_mapa_rutas.png", openingSize, [
-      ["Recorrer el parque", 14, 12, 831, 860], ["Mapa ilustrativo", 929, 12, 828, 860]
+      ["Recorrer el parque", 14, 12, 831, 860],
+      ["Mapa ilustrativo del Parque del Bicentenario. Mapa orientativo sin escala.", 0, 0, 0, 0, false,
+        "assets/paginas/04_mapa_ilustrativo_aprobado.png"]
     ]);
     addIllustratedSpread("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png", openingSize, [
       ["Ambientes del parque", 12, 12, 833, 861], ["Cuándo observar", 929, 12, 830, 861]
