@@ -336,7 +336,7 @@
     addIllustratedSpread("Mapa y rutas ilustrativas", "mapa", "assets/paginas/04_mapa_rutas.png", openingSize, [
       ["Recorrer el parque", 14, 12, 831, 860],
       ["Mapa ilustrativo del Parque del Bicentenario. Mapa orientativo sin escala.", 0, 0, 0, 0, false,
-        "assets/paginas/04_mapa_ilustrativo_aprobado.png"]
+        "assets/paginas/04_mapa_ilustrativo_lectura.png"]
     ]);
     addIllustratedSpread("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png", openingSize, [
       ["Ambientes del parque", 12, 12, 833, 861], ["Cuándo observar", 929, 12, 830, 861]
