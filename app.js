@@ -19,6 +19,10 @@
   const cardTemplate = document.querySelector("#speciesCardTemplate");
   const drawer = document.querySelector("#indexDrawer");
   const scrim = document.querySelector("#scrim");
+  const conservationLabels = {
+    LC: "Preocupación menor", NT: "Casi amenazada", VU: "Vulnerable", EN: "En peligro",
+    CR: "En peligro crítico", DD: "Datos insuficientes", NE: "No evaluada"
+  };
 
   // These outlines follow the five symbols on the illustrated observation page.
   const icons = {
@@ -79,6 +83,18 @@
   }
 
   // Source rectangles use pixels in the original artwork, independently for each leaf.
+  function sourceArtwork(src, label, dimensions, [x, y, width, height]) {
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = label;
+    image.className = "leaf-art";
+    image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
+    image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
+    image.style.setProperty("--source-left", `${-x / width * 100}%`);
+    image.style.setProperty("--source-top", `${-y / height * 100}%`);
+    return image;
+  }
+
   function addIllustratedSpread(title, slug, src, dimensions, leaves, bodyStarts = []) {
     const element = document.createElement("article");
     element.className = "dynamic-spread illustrated-spread";
@@ -90,15 +106,7 @@
         renderBody(content);
       } else {
         leaf.classList.add("illustrated-leaf");
-        const image = document.createElement("img");
-        image.src = src;
-        image.alt = label;
-        image.className = "leaf-art";
-        image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
-        image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
-        image.style.setProperty("--source-left", `${-x / width * 100}%`);
-        image.style.setProperty("--source-top", `${-y / height * 100}%`);
-        content.append(image);
+        content.append(sourceArtwork(src, label, dimensions, [x, y, width, height]));
       }
       if (renderBody || bodyStarts[index] !== undefined) {
         leaf.classList.add("opening-leaf");
@@ -113,6 +121,24 @@
       element.append(leaf);
     });
     spreads.push({ title, slug, kind: "dynamic", element });
+  }
+
+  function renderGuideContents(content) {
+    content.classList.add("guide-contents");
+    content.innerHTML = `
+      <nav class="guide-contents-index" aria-label="Categorías de la guía"></nav>
+      <section class="guide-contents-conservation" aria-labelledby="guide-conservation-title">
+        <h3 class="category-banner" id="guide-conservation-title">Estado de conservación</h3>
+        <dl>${Object.entries(conservationLabels).map(([code, label]) => `
+          <div><dt class="conservation-mark status-${code.toLowerCase()}">${code}</dt><dd>${label}</dd></div>
+        `).join("")}</dl>
+      </section>
+      <div class="guide-contents-practices"></div>
+    `;
+    content.querySelector(".guide-contents-practices").append(sourceArtwork(
+      "assets/paginas/02_como_usar_indice.png", "Buenas prácticas: observá a distancia, evitá alimentar a la fauna y no recolectes plantas.",
+      [1774, 887], [954, 636, 768, 197]
+    ));
   }
 
   function renderIntroduction(content) {
@@ -144,7 +170,7 @@
       <div class="park-location-maps">
         <figure class="park-location-country">
           <h3 class="category-banner">Argentina</h3>
-          <img src="assets/paginas/ubicacion-argentina.png" alt="Mapa de Argentina con la provincia de Salta destacada en el noroeste">
+          <div class="park-location-country-frame"><div class="park-location-country-art"></div></div>
         </figure>
         <figure class="park-location-province">
           <h3 class="category-banner">Salta</h3>
@@ -168,8 +194,11 @@
           <li style="--region:#759441">Chaco Seco</li>
         </ul>
       </section>
-      <p class="park-location-sources">Fuentes: <a href="https://www.argentina.gob.ar/georef/descarga-de-la-base-completa" target="_blank" rel="noopener">Georef</a> · <a href="https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/ecologia_ecorr/MapServer/0" target="_blank" rel="noopener">IGN</a> · <a href="https://open-meteo.com/en/docs/elevation-api" target="_blank" rel="noopener">Copernicus DEM / Open-Meteo</a> · <a href="https://portalderevistas.unsa.edu.ar/index.php/Lhawet/article/view/1543" target="_blank" rel="noopener">UNSa</a> · KMZ del parque</p>
     `;
+    content.querySelector(".park-location-country-art").append(sourceArtwork(
+      "assets/paginas/03_introduccion_ubicacion.png", "Mapa ilustrativo de Argentina con Salta destacada",
+      [1774, 887], [974, 257, 170, 267]
+    ));
   }
 
   function addParkWalkSpread() {
@@ -332,9 +361,11 @@
       treePhoto?.conservation ||
       { status: "NE", authority: "Sin evaluación global recuperada" };
     const conservationMark = card.querySelector(".conservation-mark");
-    conservationMark.textContent = conservation.status || "NE";
-    conservationMark.classList.add(`status-${(conservation.status || "NE").toLowerCase()}`);
-    conservationMark.title = `${conservation.status || "NE"} · ${conservation.authority || "IUCN"}`;
+    const status = conservation.status || "NE";
+    conservationMark.textContent = status;
+    conservationMark.classList.add(`status-${status.toLowerCase()}`);
+    conservationMark.title = `${conservationLabels[status] || status} · ${conservation.authority || "IUCN"}`;
+    conservationMark.setAttribute("aria-label", `${status} · ${conservationLabels[status] || status}`);
     card.dataset.conservationUrl = conservation.url || "";
     card.querySelector(".species-description").textContent = compactDescription(item);
     card.querySelector(".habitat").textContent = compactHabitat(item);
@@ -454,8 +485,8 @@
     addCover();
     const openingSize = [1774, 887];
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
-      ["Cómo usar esta guía", 8, 91, 838, 791], ["Contenido", 927, 91, 839, 791]
-    ], [181, 181]);
+      ["Cómo usar esta guía", 8, 91, 838, 791], ["Contenido", null, null, null, null, false, renderGuideContents]
+    ], [181]);
     addIllustratedSpread("Introducción y ubicación", "introduccion", null, null, [
       ["Introducción", null, null, null, null, false, renderIntroduction],
       ["Dónde estamos", null, null, null, null, false, renderParkLocation]
@@ -474,18 +505,17 @@
     addIllustratedSpread("Fuentes y contratapa", "creditos", closingArt, closingSize, [
       ["Fuentes y créditos", 22, 792, 496, 628], ["Contratapa", 570, 792, 494, 628, true]
     ]);
-    const illustratedIndex = spreads.find(spread => spread.slug === "como-usar").element.querySelector(".right");
-    config.categoryOrder.forEach((key, row) => {
+    const guideContents = spreads.find(spread => spread.slug === "como-usar").element.querySelector(".guide-contents-index");
+    config.categoryOrder.forEach(key => {
       const target = spreads.findIndex(spread => spread.slug === key);
       const folio = spreads[target].element.querySelector(".category-opener-page .page-number").textContent;
       const link = document.createElement("button");
       link.type = "button";
-      link.className = "illustrated-index-folio";
-      link.style.setProperty("--row", row);
-      link.textContent = `PÁG. ${folio}`;
+      link.style.setProperty("--category", config.categories[key].color);
+      link.innerHTML = `<span class="category-banner">${icons[key]} ${key === "flora" ? "Flora" : config.categories[key].label}</span><span class="guide-contents-folio">PÁG. ${folio}</span>`;
       link.setAttribute("aria-label", `Ir a ${config.categories[key].label}, página ${folio}`);
       link.addEventListener("click", () => goTo(target));
-      illustratedIndex.append(link);
+      guideContents.append(link);
     });
     spiral.replaceChildren(...Array.from({ length: 16 }, () => document.createElement("i")));
     buildIndex();
