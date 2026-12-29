@@ -79,7 +79,7 @@
   }
 
   // Source rectangles use pixels in the original artwork, independently for each leaf.
-  function addIllustratedSpread(title, slug, src, dimensions, leaves) {
+  function addIllustratedSpread(title, slug, src, dimensions, leaves, bodyStarts = []) {
     const element = document.createElement("article");
     element.className = "dynamic-spread illustrated-spread";
     leaves.forEach(([label, x, y, width, height, unnumbered], index) => {
@@ -95,6 +95,16 @@
       image.style.setProperty("--source-left", `${-x / width * 100}%`);
       image.style.setProperty("--source-top", `${-y / height * 100}%`);
       leaf.querySelector(".page-content").append(image);
+      if (bodyStarts[index] !== undefined) {
+        leaf.classList.add("opening-leaf");
+        leaf.style.setProperty("--opening-art-top", `${(bodyStarts[index] - y) / height * 100}%`);
+        const header = document.createElement("header");
+        header.className = "park-spread-heading";
+        const heading = document.createElement("h2");
+        heading.textContent = label;
+        header.append(heading);
+        leaf.prepend(header);
+      }
       element.append(leaf);
     });
     spreads.push({ title, slug, kind: "dynamic", element });
@@ -383,14 +393,15 @@
     const openingSize = [1774, 887];
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
       ["Cómo usar esta guía", 8, 91, 838, 791], ["Contenido", 927, 91, 839, 791]
-    ]);
+    ], [181, 181]);
     addIllustratedSpread("Introducción y ubicación", "introduccion", "assets/paginas/03_introduccion_ubicacion.png", openingSize, [
       ["Introducción", 8, 89, 838, 793], ["Dónde estamos", 927, 89, 839, 793]
-    ]);
+    ], [181, 181]);
     addParkWalkSpread();
     addIllustratedSpread("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png", openingSize, [
       ["Ambientes del parque", 12, 12, 833, 861], ["Cuándo observar", 929, 12, 830, 861]
-    ]);
+    ], [138, 104]);
+    spreads[spreads.length - 1].element.querySelector(".left").classList.add("park-environments");
     buildCategorySpreads();
     const closingArt = "assets/paginas/99_registro_fuentes_contratapa.png";
     const closingSize = [1086, 1448];

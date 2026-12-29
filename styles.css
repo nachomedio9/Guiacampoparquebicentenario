@@ -41,6 +41,13 @@ button{font:inherit}
   content:"";position:absolute;right:.25cqw;top:.65cqw;width:3.35cqw;height:2.55cqw;
   background:radial-gradient(circle,var(--deep) 0 .115cqw,transparent .155cqw) 0 0/.83cqw .83cqw;
 }
+.guide-page.opening-leaf{background:#edf5e9}
+.opening-leaf>.park-spread-heading{position:absolute;z-index:5;top:.6cqw;left:1.55cqw;right:2.8cqw}
+.opening-leaf.right>.park-spread-heading{left:2.55cqw;right:1.35cqw}
+.opening-leaf .page-content{clip-path:inset(var(--opening-art-top) 0 0)}
+.park-environments .page-content{
+  clip-path:polygon(0 var(--opening-art-top),100% var(--opening-art-top),100% 100%,79% 100%,79% 92.5%,14.5% 92.5%,14.5% 100%,0 100%);
+}
 .park-map{padding:.6cqw 1.35cqw 2.5cqw .55cqw;color:var(--deep)}
 .park-map-subtitle{
   margin:.4cqw 0 .34cqw .7cqw;
