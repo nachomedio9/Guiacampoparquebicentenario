@@ -19,6 +19,9 @@
   const cardTemplate = document.querySelector("#speciesCardTemplate");
   const drawer = document.querySelector("#indexDrawer");
   const scrim = document.querySelector("#scrim");
+  const photoViewer = document.querySelector("#photoViewer");
+  const photoViewerImage = document.querySelector("#photoViewerImage");
+  const photoViewerTitle = document.querySelector("#photoViewerTitle");
   const conservationLabels = {
     LC: "Preocupación menor", NT: "Casi amenazada", VU: "Vulnerable", EN: "En peligro",
     CR: "En peligro crítico", DD: "Datos insuficientes", NE: "No evaluada"
@@ -370,13 +373,16 @@
     card.querySelector(".species-description").textContent = compactDescription(item);
     card.querySelector(".habitat").textContent = compactHabitat(item);
     const photo = card.querySelector(".species-photo");
+    const zoom = card.querySelector(".photo-zoom");
     photo.alt = item.common;
+    bindPhotoZoom(zoom, photo, item.common);
     photo.src = placeholderSvg(item.category, item.common);
     const media = amphibianMedia[item.scientific] || reptileMedia[item.scientific] ||
       mammalMedia[item.scientific] || birdMedia[item.scientific];
     const framedPhoto = treePhoto?.tree || media?.photo || framedPhotos[item.scientific];
     if (framedPhoto) {
       photo.src = framedPhoto;
+      zoom.hidden = false;
       if (media?.photoAlt) photo.alt = media.photoAlt;
       photo.classList.add("photo-full");
       photo.parentElement.classList.add("photo-with-background");
@@ -390,7 +396,10 @@
       detail.src = treePhoto.detail;
       detail.alt = treePhoto.detailAlt;
       detail.loading = "lazy";
-      photo.parentElement.append(detail);
+      const detailZoom = zoom.cloneNode(false);
+      detailZoom.classList.add("photo-zoom-detail");
+      bindPhotoZoom(detailZoom, detail, `${item.common} · detalle`);
+      photo.parentElement.append(detail, detailZoom);
     }
     const origin = card.querySelector(".origin-tag");
     if (item.origin === "introduced") {
@@ -411,6 +420,21 @@
     }
     if (treePhoto || (media?.photo && item.category !== "mammals")) card.dataset.hydrated = "true";
     return card;
+  }
+
+  function bindPhotoZoom(button, image, label) {
+    button.setAttribute("aria-label", `Ampliar fotografía de ${label}`);
+    button.addEventListener("click", () => {
+      if (photoViewer.open || !image.naturalWidth) return;
+      photoViewerTitle.textContent = label;
+      photoViewerImage.alt = image.alt;
+      photoViewerImage.src = image.dataset.fullPhoto || image.currentSrc || image.src;
+      photoViewerImage.onerror = () => {
+        photoViewerImage.onerror = null;
+        photoViewerImage.src = image.currentSrc || image.src;
+      };
+      photoViewer.showModal();
+    });
   }
 
   function placeholderSvg(categoryKey, name) {
@@ -671,7 +695,10 @@
       card.dataset.taxonUrl = `https://www.inaturalist.org/taxa/${taxon.id}`;
       const photo = taxon.default_photo;
       if (photo?.medium_url && !card.querySelector(".photo-full")) {
-        card.querySelector(".species-photo").src = photo.medium_url.replace("square", "medium");
+        const image = card.querySelector(".species-photo");
+        image.src = photo.medium_url.replace("square", "medium");
+        image.dataset.fullPhoto = image.src.replace(/\/medium\./, "/large.");
+        card.querySelector(".photo-zoom").hidden = false;
         card.dataset.photoAttribution = photo.attribution || "iNaturalist";
       }
       if (card.dataset.category !== "reptiles" && card.dataset.category !== "flora") findSound(card, taxon.id);
@@ -772,7 +799,15 @@
   document.querySelector("#openIndex").addEventListener("click", openDrawer);
   document.querySelector("#closeIndex").addEventListener("click", closeDrawer);
   scrim.addEventListener("click", closeDrawer);
+  photoViewer.addEventListener("click", event => {
+    if (event.target === photoViewer) photoViewer.close();
+  });
+  photoViewer.addEventListener("close", () => {
+    photoViewerImage.onerror = null;
+    photoViewerImage.removeAttribute("src");
+  });
   window.addEventListener("keydown", event => {
+    if (photoViewer.open) return;
     if (event.target instanceof HTMLInputElement && event.key !== "Escape") return;
     if (event.key === "ArrowRight") goTo(currentSpread + 1, "next");
     if (event.key === "ArrowLeft") goTo(currentSpread - 1, "prev");

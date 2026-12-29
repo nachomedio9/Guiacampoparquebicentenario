@@ -168,9 +168,9 @@ window.BIRD_MEDIA = {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "(c) Esteban Poveda, some rights reserved (CC BY)",
+        "attribution": "(c) Evee Krojmal, some rights reserved (CC BY)",
         "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/102495147"
+        "source": "https://www.inaturalist.org/observations/53782268"
       }
     ],
     "conservation": {
@@ -178,15 +178,15 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22727757/264978146"
     },
-    "photo": "assets/aves/andduc1.jpg"
+    "photo": "assets/aves/ficha-pato-zambullidor-grande.jpg"
   },
   "Oxyura vittata": {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "(c) Ben Lyle Bedard, some rights reserved (CC BY)",
+        "attribution": "(c) Jan Ebr & Ivana Ebrová, some rights reserved (CC BY)",
         "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/199700375"
+        "source": "https://www.inaturalist.org/observations/72107168"
       }
     ],
     "conservation": {
@@ -194,7 +194,7 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22679824/189960778"
     },
-    "photo": "assets/aves/lakduc1.jpg"
+    "photo": "assets/aves/ficha-pato-zambullidor-chico.jpg"
   },
   "Columbina talpacoti": {
     "credits": [
@@ -1014,9 +1014,9 @@ window.BIRD_MEDIA = {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
-        "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/336511868"
+        "attribution": "no rights reserved",
+        "license": "cc0",
+        "source": "https://www.inaturalist.org/observations/277861504"
       }
     ],
     "conservation": {
@@ -1024,15 +1024,15 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22697001/163802666"
     },
-    "photo": "assets/aves/cocher1.jpg"
+    "photo": "assets/aves/ficha-garza-mora.jpg"
   },
   "Coragyps atratus": {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "(c) carbenoid, some rights reserved (CC BY)",
-        "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/145078558"
+        "attribution": "no rights reserved",
+        "license": "cc0",
+        "source": "https://www.inaturalist.org/observations/80054068"
       }
     ],
     "conservation": {
@@ -1040,7 +1040,7 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22697624/281039099"
     },
-    "photo": "assets/aves/blkvul.jpg"
+    "photo": "assets/aves/ficha-jote-cabeza-negra.jpg"
   },
   "Elanus leucurus": {
     "credits": [
@@ -1627,9 +1627,9 @@ window.BIRD_MEDIA = {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "(c) Agustin Aga, some rights reserved (CC BY)",
+        "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
         "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/299349062"
+        "source": "https://www.inaturalist.org/observations/351301715"
       },
       {
         "role": "Canto",
@@ -1643,7 +1643,7 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22702471/281010421"
     },
-    "photo": "assets/aves/yecspi2.jpg",
+    "photo": "assets/aves/ficha-curutie-colorado.jpg",
     "sound": "assets/aves/yecspi2.m4a"
   },
   "Synallaxis frontalis": {
@@ -1806,9 +1806,9 @@ window.BIRD_MEDIA = {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "no rights reserved",
-        "license": "cc0",
-        "source": "https://www.inaturalist.org/observations/106914388"
+        "attribution": "(c) Seig, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "source": "https://www.inaturalist.org/observations/38191875"
       },
       {
         "role": "Canto",
@@ -1822,7 +1822,7 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22699265/264294874"
     },
-    "photo": "assets/aves/larela1.jpg",
+    "photo": "assets/aves/ficha-fiofio-grande.jpg",
     "sound": "assets/aves/larela1.m4a"
   },
   "Elaenia albiceps": {
@@ -2648,9 +2648,9 @@ window.BIRD_MEDIA = {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "(c) Douglas, some rights reserved (CC BY)",
-        "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/110892790"
+        "attribution": "(c) Enéas V. Gouvêa Junior, some rights reserved (CC BY-SA)",
+        "license": "cc-by-sa",
+        "source": "https://www.inaturalist.org/observations/255554375"
       },
       {
         "role": "Canto",
@@ -2664,7 +2664,7 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22731801/263300116"
     },
-    "photo": "assets/aves/epaori4.jpg",
+    "photo": "assets/aves/ficha-boyerito.jpg",
     "sound": "assets/aves/epaori4.mp3"
   },
   "Geothlypis velata": {
@@ -2744,9 +2744,9 @@ window.BIRD_MEDIA = {
     "credits": [
       {
         "role": "Foto",
-        "attribution": "(c) Pablo H Capovilla, some rights reserved (CC BY)",
+        "attribution": "(c) David F. Belmonte, some rights reserved (CC BY)",
         "license": "cc-by",
-        "source": "https://www.inaturalist.org/observations/305414836"
+        "source": "https://www.inaturalist.org/observations/249099964"
       }
     ],
     "conservation": {
@@ -2754,7 +2754,7 @@ window.BIRD_MEDIA = {
       "authority": "IUCN Red List",
       "url": "https://www.iucnredlist.org/species/22721582/132144578"
     },
-    "photo": "assets/aves/reccar.jpg"
+    "photo": "assets/aves/ficha-cardenal-comun.jpg"
   },
   "Microspingus torquatus": {
     "credits": [
@@ -3008,6 +3008,7 @@ window.BIRD_MEDIA = {
     "photo": "assets/aves/gobsal1.jpg"
   }
 };
+
 window.GUIDE_SOUND_COPIES = {
   "Theristicus caudatus": {
     "sound": "assets/aves/guia-1370189.m4a",
