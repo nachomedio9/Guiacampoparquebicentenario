@@ -326,7 +326,7 @@ button{font:inherit}
 .drawer{position:fixed;z-index:50;right:0;top:0;width:min(380px,92vw);height:100vh;background:#f5faf3;box-shadow:-14px 0 38px #0004;padding:23px;transform:translateX(105%);transition:transform .22s ease;overflow:auto}.drawer[aria-hidden="false"]{transform:none}.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:4px solid var(--deep);padding-bottom:12px;margin-bottom:14px}.drawer-head small{letter-spacing:.18em;color:#56725f}.drawer-head h2{margin:3px 0 0;color:var(--deep);font:italic 900 32px/1 "Arial Narrow",Impact,sans-serif}.drawer-head button,.dialog-close{border:0;background:none;color:var(--deep);font-size:30px;cursor:pointer}.drawer nav{display:grid;gap:7px}.drawer nav button{display:flex;justify-content:space-between;border:0;background:linear-gradient(90deg,#e1eedf,#f4f8f2);color:#164c2d;padding:11px 13px;cursor:pointer;text-transform:uppercase;font-weight:800}.drawer nav button:hover{background:#cfe5d1}.conservation-legend{margin-top:18px;padding:12px;border:1px solid #a9c5ad;background:#edf6e9}.conservation-legend>b{font:900 13px/1 "Arial Narrow",Arial,sans-serif;color:var(--deep)}.conservation-legend p{margin:8px 0 0;font-size:11px;line-height:1.7}.conservation-legend span{display:inline-grid;place-items:center;min-width:24px;height:20px;margin:0 2px;border-radius:50%;background:#087735;color:#fff;font-size:9px;font-weight:900}.drawer-note{margin-top:20px;padding:12px;background:#e4f0df;font-size:12px;line-height:1.45}.scrim{position:fixed;z-index:45;inset:0;background:#00160d99}
 dialog{width:min(470px,90vw);border:0;border-radius:10px;padding:27px;background:#f6faf3;color:#173d27;box-shadow:0 18px 70px #0006}dialog::backdrop{background:#00180d99}.dialog-close{position:absolute;right:10px;top:4px}.dialog-kicker{font:900 12px/1 Arial,sans-serif;color:#277344;letter-spacing:.12em}dialog h2{margin:8px 0 3px;font:italic 900 28px/1 "Arial Narrow",Impact,sans-serif;color:var(--deep)}dialog ul{padding-left:19px}dialog li{margin:8px 0}dialog a{color:#08653a}.source-note{background:#e3efdf;padding:10px;font-size:12px;line-height:1.4}
 [hidden]{display:none!important}
-@media(max-width:850px){.reader-bar{height:48px}.reader-brand span{display:none}.magazine-stage{min-height:calc(100vh - 48px);padding-inline:1vw}.book-shell{width:98vw}.reader-controls{margin-top:7px}.page-button{width:38px;height:32px}.page-status{min-width:150px}.species-copy p{-webkit-line-clamp:1}}
+@media(max-width:850px){.reader-bar{height:48px}.reader-brand span{display:none}.magazine-stage{min-height:calc(100vh - 48px);padding-inline:1vw}.book-shell{width:98vw}.reader-controls{margin-top:7px}.page-button{width:38px;height:32px}.page-status{min-width:150px}}
 @media(max-width:680px){
   .reader-bar{
     position:sticky;top:0;height:auto;grid-template-columns:minmax(0,1fr) auto;
@@ -340,35 +340,16 @@ dialog{width:min(470px,90vw);border:0;border-radius:10px;padding:27px;background
     display:flex;flex-direction:column;align-items:center;gap:6px;min-height:calc(100dvh - 100px);
     padding:12px 0 0;
   }
-  .book-shell[data-layout="leaf"]{width:min(96vw,620px);aspect-ratio:1;overflow:clip;touch-action:pan-y pinch-zoom}
+  .book-shell[data-layout="leaf"]{width:min(96%,620px);min-height:0;aspect-ratio:1;flex:none;overflow:clip;touch-action:pan-y pinch-zoom}
   .book-shell[data-layout="leaf"]:not([data-kind="cover"]) .book{width:200%;container-type:inline-size;background:transparent}
   .book-shell[data-layout="leaf"] :is(.dynamic-spread,.single-leaf-spread){display:block;width:50%;margin:0}
   .book-shell[data-layout="leaf"] .guide-page{border-radius:12px}
   .book-shell[data-layout="leaf"] .flip-layer{display:none}
-  .book-shell[data-page="species"],.book-shell[data-page="species"] :is(.book,.dynamic-spread,.single-leaf-spread,.guide-page){height:auto;aspect-ratio:auto}
-  .book-shell .species-list{height:auto;padding:12px 12px 36px;grid-template-rows:none;gap:13px}
-  .species-list::after{display:none}
-  .species-card{padding:0 0 10px;scroll-margin:105px 0 68px}
-  .species-heading{
-    position:relative;width:calc(100% - 43px);height:auto;min-height:45px;
-    grid-template-columns:28px minmax(0,1fr);gap:6px;padding:6px 17px 6px 8px;
-  }
-  .species-heading .category-glyph svg{width:26px;height:24px}
-  .species-card .species-name h3{font-size:18px;line-height:1.02;letter-spacing:.035em;white-space:normal}
-  .species-card .scientific{font-size:15px;line-height:1.05;white-space:normal;overflow-wrap:anywhere}
-  .species-card .conservation-mark{right:2px;top:5px;width:34px;height:34px;font-size:16px}
-  .species-content{position:relative;top:auto;grid-template-columns:minmax(0,1fr) minmax(85px,34%);gap:8px;padding:8px 2px 1px}
-  .species-copy{height:auto;gap:6px}
-  .species-copy section{flex:none;padding-bottom:5px}
-  .species-copy section b{font-size:15px;line-height:1.1}
-  .species-copy section p{font-size:15px;line-height:1.17;letter-spacing:0;overflow:visible}
-  .species-photo-wrap{height:auto;aspect-ratio:1}
+  .species-card{scroll-margin:105px 0 68px}
+  .species-card .scientific{font-size:1.49cqw}
+  .sound-button{font-size:1.04cqw}
   .photo-zoom svg{display:block}
   .photo-zoom-detail svg{width:17px;height:17px;padding:3px;right:1px;top:1px}
-  .origin-tag{font-size:11px;padding:3px 6px}
-  .sound-button{font-size:13px;min-height:32px;padding:5px 12px 5px 6px}
-  .sound-button span{width:16px;height:16px;font-size:7px}
-  .book-shell[data-page="species"] .page-number{height:25px;font-size:13px}
   .reader-controls{
     position:sticky;bottom:0;z-index:19;width:100%;max-width:640px;margin:0;padding:7px 12px max(7px,env(safe-area-inset-bottom));
     background:#edf1edf5;border-top:1px solid #cbd9cf;

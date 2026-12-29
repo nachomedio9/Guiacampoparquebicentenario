@@ -656,7 +656,6 @@
     book.replaceChildren(spread.element);
     shell.dataset.kind = spread.kind;
     shell.dataset.layout = mobile ? "leaf" : "spread";
-    shell.dataset.page = current?.querySelector(".species-list") ? "species" : "fixed";
     spiral.hidden = mobile || spread.kind === "cover";
     spreadTitle.textContent = (mobile && current?.querySelector(".park-spread-heading h2")?.textContent) || spread.title;
     const folio = current?.querySelector(".page-number")?.textContent;
@@ -670,7 +669,7 @@
   function fitFieldNotes() {
     for (const paragraph of book.querySelectorAll(".species-copy section p")) {
       paragraph.style.removeProperty("font-size");
-      if (narrowReader.matches || paragraph.closest(".guide-page").hidden) continue;
+      if (paragraph.closest(".guide-page").hidden) continue;
       const label = paragraph.previousElementSibling;
       const section = paragraph.parentElement;
       const style = getComputedStyle(paragraph);
