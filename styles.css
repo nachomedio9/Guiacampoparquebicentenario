@@ -45,8 +45,12 @@ button{font:inherit}
 .opening-leaf>.park-spread-heading{position:absolute;z-index:5;top:.6cqw;left:1.55cqw;right:2.8cqw}
 .opening-leaf.right>.park-spread-heading{left:2.55cqw;right:1.35cqw}
 .opening-leaf .page-content{clip-path:inset(var(--opening-art-top) 0 0)}
+.guide-page.park-environments{background:#dfedda}
 .park-environments .page-content{
-  clip-path:polygon(0 var(--opening-art-top),100% var(--opening-art-top),100% 100%,79% 100%,79% 92.5%,14.5% 92.5%,14.5% 100%,0 100%);
+  clip-path:polygon(2% var(--opening-art-top),100% var(--opening-art-top),100% 100%,79% 100%,79% 92.5%,14.5% 92.5%,14.5% 100%,0 100%,0 17%,2% 17%);
+}
+.park-environments + .opening-leaf .page-content{
+  clip-path:polygon(7% var(--opening-art-top),100% var(--opening-art-top),100% 100%,0 100%,0 17%);
 }
 .park-map{padding:.6cqw 1.35cqw 2.5cqw .55cqw;color:var(--deep)}
 .park-map-subtitle{
