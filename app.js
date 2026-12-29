@@ -82,22 +82,27 @@
   function addIllustratedSpread(title, slug, src, dimensions, leaves, bodyStarts = []) {
     const element = document.createElement("article");
     element.className = "dynamic-spread illustrated-spread";
-    leaves.forEach(([label, x, y, width, height, unnumbered], index) => {
+    leaves.forEach(([label, x, y, width, height, unnumbered, renderBody], index) => {
       const leaf = page(index === 0 ? "left" : "right", null, unnumbered);
-      leaf.classList.add("illustrated-leaf");
+      const content = leaf.querySelector(".page-content");
       if (unnumbered) leaf.classList.add("back-cover");
-      const image = document.createElement("img");
-      image.src = src;
-      image.alt = label;
-      image.className = "leaf-art";
-      image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
-      image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
-      image.style.setProperty("--source-left", `${-x / width * 100}%`);
-      image.style.setProperty("--source-top", `${-y / height * 100}%`);
-      leaf.querySelector(".page-content").append(image);
-      if (bodyStarts[index] !== undefined) {
+      if (renderBody) {
+        renderBody(content);
+      } else {
+        leaf.classList.add("illustrated-leaf");
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = label;
+        image.className = "leaf-art";
+        image.style.setProperty("--source-width", `${dimensions[0] / width * 100}%`);
+        image.style.setProperty("--source-height", `${dimensions[1] / height * 100}%`);
+        image.style.setProperty("--source-left", `${-x / width * 100}%`);
+        image.style.setProperty("--source-top", `${-y / height * 100}%`);
+        content.append(image);
+      }
+      if (renderBody || bodyStarts[index] !== undefined) {
         leaf.classList.add("opening-leaf");
-        leaf.style.setProperty("--opening-art-top", `${(bodyStarts[index] - y) / height * 100}%`);
+        if (!renderBody) leaf.style.setProperty("--opening-art-top", `${(bodyStarts[index] - y) / height * 100}%`);
         const header = document.createElement("header");
         header.className = "park-spread-heading";
         const heading = document.createElement("h2");
@@ -108,6 +113,29 @@
       element.append(leaf);
     });
     spreads.push({ title, slug, kind: "dynamic", element });
+  }
+
+  function renderIntroduction(content) {
+    content.classList.add("park-intro");
+    content.innerHTML = `
+      <img class="park-intro-photo" src="assets/paginas/introduccion-ingreso.png" alt="Ingreso principal del Parque del Bicentenario, con su pórtico rojo, la fuente y los cerros al fondo">
+      <p class="park-intro-welcome">En el Parque del Bicentenario, la laguna, los pastizales y las arboledas ofrecen distintas oportunidades para observar la naturaleza. Esta guía te acompaña a reconocer la fauna y la flora del parque durante tus recorridos.</p>
+      <div class="park-intro-actions">
+        <section>
+          <h3 class="category-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 5v14c4-2 7-2 10 0 3-2 6-2 10 0V5c-3-2-7-2-10 1Zm0 0v13"/></svg>Conocer</h3>
+          <p>Reconocé especies por su forma, sus colores o sus sonidos.</p>
+        </section>
+        <section>
+          <h3 class="category-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="m2.4 13 2.2-6a2.5 2.5 0 0 1 4.8.6l.6 6.4m11.6-1-2.2-6a2.5 2.5 0 0 0-4.8.6l-.6 6.4m-4-2h4"/></svg>Observar</h3>
+          <p>Prestá atención a las orillas, las copas de los árboles y los claros del pastizal.</p>
+        </section>
+        <section>
+          <h3 class="category-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8C12 6 16 3 22 3c0 7-3 11-10 11C5 14 2 10 2 5c6 0 10 3 10 8"/></svg>Cuidar</h3>
+          <p>Observá desde los senderos y dejá que los animales sigan su actividad.</p>
+        </section>
+      </div>
+      <aside class="park-intro-prompt"><strong>En tu próxima visita</strong><p>Detenete un minuto cerca de la laguna. ¿Qué escuchás antes de ver?</p></aside>
+    `;
   }
 
   function addParkWalkSpread() {
@@ -395,8 +423,8 @@
       ["Cómo usar esta guía", 8, 91, 838, 791], ["Contenido", 927, 91, 839, 791]
     ], [181, 181]);
     addIllustratedSpread("Introducción y ubicación", "introduccion", "assets/paginas/03_introduccion_ubicacion.png", openingSize, [
-      ["Introducción", 8, 89, 838, 793], ["Dónde estamos", 927, 89, 839, 793]
-    ], [181, 181]);
+      ["Introducción", null, null, null, null, false, renderIntroduction], ["Dónde estamos", 927, 89, 839, 793]
+    ], [undefined, 181]);
     addParkWalkSpread();
     addIllustratedSpread("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png", openingSize, [
       ["Ambientes del parque", 12, 12, 833, 861], ["Cuándo observar", 929, 12, 830, 861]
