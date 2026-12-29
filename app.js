@@ -138,6 +138,40 @@
     `;
   }
 
+  function renderParkLocation(content) {
+    content.classList.add("park-location");
+    content.innerHTML = `
+      <div class="park-location-maps">
+        <figure class="park-location-country">
+          <h3 class="category-banner">Argentina</h3>
+          <img src="assets/paginas/ubicacion-argentina.png" alt="Mapa de Argentina con la provincia de Salta destacada en el noroeste">
+        </figure>
+        <figure class="park-location-province">
+          <h3 class="category-banner">Salta</h3>
+          <img src="assets/paginas/ubicacion-salta.png" alt="Contorno oficial de la provincia de Salta con un punto en la ubicación del parque, cerca de la capital">
+        </figure>
+        <figure class="park-location-site">
+          <h3 class="category-banner">Parque del Bicentenario</h3>
+          <img src="assets/paginas/ubicacion-parque.png" alt="Contorno del Parque del Bicentenario según el archivo KMZ, orientado al norte">
+        </figure>
+      </div>
+      <p class="park-location-map-note">Mapas de ubicación · Escalas independientes</p>
+      <section class="park-location-profile">
+        <h3 class="category-banner">Contexto regional</h3>
+        <p class="park-location-profile-label">Perfil altitudinal de Salta · Corte oeste–este a 24,73° S</p>
+        <img src="assets/paginas/perfil-altitudinal-salta.png" alt="Perfil de elevación de Salta de oeste a este. El Parque del Bicentenario está marcado a 1.234 metros sobre el nivel del mar, en el Valle de Lerma.">
+        <ul class="park-location-legend" aria-label="Ecorregiones del corte">
+          <li style="--region:#827899">Altos Andes</li>
+          <li style="--region:#b68b4e">Puna</li>
+          <li style="--region:#9c693d">Monte de Sierras y Bolsones</li>
+          <li style="--region:#2d7450">Yungas</li>
+          <li style="--region:#759441">Chaco Seco</li>
+        </ul>
+      </section>
+      <p class="park-location-sources">Fuentes: <a href="https://www.argentina.gob.ar/georef/descarga-de-la-base-completa" target="_blank" rel="noopener">Georef</a> · <a href="https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/ecologia_ecorr/MapServer/0" target="_blank" rel="noopener">IGN</a> · <a href="https://open-meteo.com/en/docs/elevation-api" target="_blank" rel="noopener">Copernicus DEM / Open-Meteo</a> · <a href="https://portalderevistas.unsa.edu.ar/index.php/Lhawet/article/view/1543" target="_blank" rel="noopener">UNSa</a> · KMZ del parque</p>
+    `;
+  }
+
   function addParkWalkSpread() {
     const element = document.createElement("article");
     element.className = "dynamic-spread illustrated-spread";
@@ -422,9 +456,10 @@
     addIllustratedSpread("Cómo usar la guía", "como-usar", "assets/paginas/02_como_usar_indice.png", openingSize, [
       ["Cómo usar esta guía", 8, 91, 838, 791], ["Contenido", 927, 91, 839, 791]
     ], [181, 181]);
-    addIllustratedSpread("Introducción y ubicación", "introduccion", "assets/paginas/03_introduccion_ubicacion.png", openingSize, [
-      ["Introducción", null, null, null, null, false, renderIntroduction], ["Dónde estamos", 927, 89, 839, 793]
-    ], [undefined, 181]);
+    addIllustratedSpread("Introducción y ubicación", "introduccion", null, null, [
+      ["Introducción", null, null, null, null, false, renderIntroduction],
+      ["Dónde estamos", null, null, null, null, false, renderParkLocation]
+    ]);
     addParkWalkSpread();
     addIllustratedSpread("Ambientes y cuándo observar", "ambientes", "assets/paginas/05_ambientes_observar.png", openingSize, [
       ["Ambientes del parque", 12, 12, 833, 861], ["Cuándo observar", 929, 12, 830, 861]

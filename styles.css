@@ -60,6 +60,48 @@ button{font:inherit}
 .park-intro-actions p{padding:.48cqw .25cqw 0}
 .park-intro-prompt strong{flex:0 0 11.7cqw}
 .park-intro-prompt p{font-weight:500}
+.park-location{
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.38cqw;
+  padding:6.05cqw 1.35cqw 3.3cqw 2.55cqw;
+  color:var(--deep);
+  font:600 1.32cqw/1.12 "Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+.park-location-maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85cqw}
+.park-location-maps figure{
+  position:relative;margin:0;min-width:0;
+  background:#e1eedc;border:.19cqw solid #fff;border-radius:.75cqw;
+  box-shadow:0 .12cqw .35cqw #17352726;
+}
+.park-location-maps figure:not(:last-child)::after{
+  content:"";position:absolute;z-index:1;right:-.83cqw;top:54%;width:.63cqw;height:1.2cqw;
+  background:var(--deep);clip-path:polygon(0 0,40% 0,100% 50%,40% 100%,0 100%,60% 50%);
+}
+.park-location-country{--category:#015f60}
+.park-location-province{--category:#8e6a02}
+.park-location-site{--category:#3f6902}
+.park-location h3{
+  display:flex;align-items:center;margin:0;padding:.36cqw .7cqw;text-transform:uppercase;
+  font:italic 800 1.8cqw/.98 "Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+.park-location-maps h3{height:3.55cqw;padding-right:1.1cqw}
+.park-location-maps img{display:block;width:100%;aspect-ratio:500/445;border-radius:0 0 .55cqw .55cqw}
+.park-location-map-note{margin:0;text-align:center}
+.park-location-profile{
+  --category:#004626;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.28cqw;
+  min-height:0;padding:.35cqw;border:.18cqw solid #fff;border-radius:.72cqw;background:#e1eedc;
+}
+.park-location-profile h3{width:max-content;padding-right:1.65cqw;font-size:1.91cqw}
+.park-location-profile-label{margin:0 .45cqw;font-size:1.4cqw}
+.park-location-profile img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;border-radius:.45cqw}
+.park-location-legend{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.26cqw .72cqw;
+  padding:.22cqw 0;margin:0;list-style:none;font-size:1.2cqw;
+}
+.park-location-legend li{display:flex;align-items:center;gap:.25cqw}
+.park-location-legend li::before{content:"";width:.79cqw;aspect-ratio:1;background:var(--region);border-radius:.12cqw}
+.park-location-sources{margin:0;text-align:center;font-size:1.05cqw}
+.park-location-sources a{color:inherit}
 .guide-page.park-environments{background:#dfedda}
 .opening-leaf.park-environments .page-content{
   clip-path:polygon(2% var(--opening-art-top),100% var(--opening-art-top),100% 100%,79% 100%,79% 92.5%,14.5% 92.5%,14.5% 100%,0 100%,0 17%,2% 17%);
