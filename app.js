@@ -22,6 +22,8 @@
   const photoViewer = document.querySelector("#photoViewer");
   const photoViewerImage = document.querySelector("#photoViewerImage");
   const photoViewerTitle = document.querySelector("#photoViewerTitle");
+  const searchBox = document.querySelector("#speciesSearchBox");
+  const narrowReader = window.matchMedia("(max-width: 680px)");
   const conservationLabels = {
     LC: "Preocupación menor", NT: "Casi amenazada", VU: "Vulnerable", EN: "En peligro",
     CR: "En peligro crítico", DD: "Datos insuficientes", NE: "No evaluada"
@@ -76,7 +78,8 @@
   const spreads = [];
   let currentSpread = 0;
   let pageNumber = 1;
-  let touchStartX = null;
+  let activeLeaf = 0;
+  let touchStart = null;
 
   function addCover() {
     const element = document.createElement("article");
@@ -396,7 +399,7 @@
       detail.src = treePhoto.detail;
       detail.alt = treePhoto.detailAlt;
       detail.loading = "lazy";
-      const detailZoom = zoom.cloneNode(false);
+      const detailZoom = zoom.cloneNode(true);
       detailZoom.classList.add("photo-zoom-detail");
       bindPhotoZoom(detailZoom, detail, `${item.common} · detalle`);
       photo.parentElement.append(detail, detailZoom);
@@ -538,12 +541,13 @@
       link.style.setProperty("--category", config.categories[key].color);
       link.innerHTML = `<span class="category-banner">${icons[key]} ${key === "flora" ? "Flora" : config.categories[key].label}</span><span class="guide-contents-folio">PÁG. ${folio}</span>`;
       link.setAttribute("aria-label", `Ir a ${config.categories[key].label}, página ${folio}`);
-      link.addEventListener("click", () => goTo(target));
+      const opener = spreads[target].element.querySelector(".category-opener-page");
+      link.addEventListener("click", () => goTo(target, undefined, opener.classList.contains("right") ? 1 : 0));
       guideContents.append(link);
     });
     spiral.replaceChildren(...Array.from({ length: 16 }, () => document.createElement("i")));
     buildIndex();
-    buildBirdSearch();
+    buildSpeciesSearch();
     render();
   }
 
@@ -556,64 +560,117 @@
       seen.add(spread.title);
       const button = document.createElement("button");
       button.type = "button";
-      const folio = (spread.element.querySelector(".category-opener-page .page-number") ||
-        spread.element.querySelector(".page-number"))?.textContent || "";
+      const opener = spread.element.querySelector(".category-opener-page");
+      const folio = (opener?.querySelector(".page-number") || spread.element.querySelector(".page-number"))?.textContent || "";
       button.innerHTML = `<span>${spread.title}</span><b>${folio}</b>`;
-      button.addEventListener("click", () => { closeDrawer(); goTo(index); });
+      const leaf = opener?.classList.contains("right") ? 1 : 0;
+      button.addEventListener("click", () => { closeDrawer(); goTo(index, undefined, leaf); });
       nav.append(button);
     });
   }
 
-  function buildBirdSearch() {
-    const input = document.querySelector("#birdSearch");
-    const results = document.querySelector("#birdSearchResults");
+  function buildSpeciesSearch() {
+    const input = document.querySelector("#speciesSearch");
+    const results = document.querySelector("#speciesSearchResults");
     const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const pages = new Map();
     spreads.forEach(({ element }, index) => {
-      for (const card of element.querySelectorAll('.species-card[data-category="birds"]')) {
-        pages.set(card.dataset.scientific, { index, folio: card.closest(".guide-page").querySelector(".page-number").textContent });
-      }
+      [...element.querySelectorAll(":scope > .guide-page")].forEach((page, leaf) => {
+        for (const card of page.querySelectorAll(".species-card")) {
+          pages.set(card.dataset.scientific, { index, leaf, card, folio: page.querySelector(".page-number").textContent });
+        }
+      });
     });
-    const birds = species.filter(item => item.category === "birds").map(item => ({
+    const entries = species.filter(item => pages.has(item.scientific)).map(item => ({
       ...item,
       searchText: normalize(`${item.common} ${item.scientific}`),
       ...pages.get(item.scientific)
     }));
-    input.addEventListener("input", () => {
+    const hide = () => { results.hidden = true; };
+    const update = () => {
       results.replaceChildren();
       const query = normalize(input.value.trim());
+      results.hidden = !query;
       if (!query) return;
-      const matches = birds.filter(item => query.split(/\s+/).every(word => item.searchText.includes(word)));
+      const words = query.split(/\s+/);
+      const matches = entries.filter(item => words.every(word => item.searchText.includes(word)));
       if (!matches.length) {
-        results.textContent = "Sin coincidencias.";
+        results.append(Object.assign(document.createElement("p"), { textContent: "No se encontraron especies." }));
         return;
       }
-      for (const item of matches) {
+      for (const item of matches.slice(0, 40)) {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = `${item.common} · pág. ${item.folio}`;
-        button.addEventListener("click", () => { closeDrawer(); goTo(item.index); });
+        const name = Object.assign(document.createElement("strong"), { textContent: item.common });
+        const scientific = Object.assign(document.createElement("i"), { textContent: item.scientific });
+        const location = Object.assign(document.createElement("small"), {
+          textContent: `${config.categories[item.category].label} · pág. ${item.folio}`
+        });
+        button.append(name, scientific, location);
+        button.addEventListener("click", () => {
+          closeDrawer();
+          goTo(item.index, undefined, item.leaf);
+          input.value = "";
+          hide();
+          const heading = item.card.querySelector("h3");
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+          if (narrowReader.matches) item.card.scrollIntoView({ block: "nearest" });
+        });
         results.append(button);
+      }
+      if (matches.length > 40) {
+        results.append(Object.assign(document.createElement("p"), { textContent: "Escribí más letras para acotar la búsqueda." }));
+      }
+    };
+    input.addEventListener("input", update);
+    input.addEventListener("focus", update);
+    searchBox.addEventListener("focusout", event => { if (!searchBox.contains(event.relatedTarget)) hide(); });
+    document.addEventListener("pointerdown", event => { if (!searchBox.contains(event.target)) hide(); });
+    searchBox.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        input.focus();
+        hide();
+      } else if (!results.hidden && ["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) {
+        if (event.key === "Enter" && event.target !== input) return;
+        const buttons = [...results.querySelectorAll("button")];
+        const current = buttons.indexOf(event.target);
+        event.preventDefault();
+        if (event.key === "ArrowDown") buttons[current + 1]?.focus();
+        if (event.key === "ArrowUp") (buttons[current - 1] || input).focus();
+        if (event.key === "Enter") buttons[0]?.click();
       }
     });
   }
 
+  function leaves(spread) {
+    return [...spread.element.querySelectorAll(":scope > .guide-page")];
+  }
+
   function render() {
     const spread = spreads[currentSpread];
+    const mobile = narrowReader.matches;
+    const pages = leaves(spread);
+    const current = pages[activeLeaf];
+    pages.forEach((page, index) => { page.hidden = mobile && index !== activeLeaf; });
     book.replaceChildren(spread.element);
     shell.dataset.kind = spread.kind;
-    spiral.hidden = spread.kind === "cover";
-    spreadTitle.textContent = spread.title;
-    counter.textContent = `${currentSpread + 1} / ${spreads.length}`;
-    prevButton.disabled = currentSpread === 0;
-    nextButton.disabled = currentSpread === spreads.length - 1;
-    hydrateSpread(spread.element);
+    shell.dataset.layout = mobile ? "leaf" : "spread";
+    shell.dataset.page = current?.querySelector(".species-list") ? "species" : "fixed";
+    spiral.hidden = mobile || spread.kind === "cover";
+    spreadTitle.textContent = (mobile && current?.querySelector(".park-spread-heading h2")?.textContent) || spread.title;
+    const folio = current?.querySelector(".page-number")?.textContent;
+    counter.textContent = mobile ? (folio ? `Pág. ${folio}` : "") : `${currentSpread + 1} / ${spreads.length}`;
+    prevButton.disabled = currentSpread === 0 && (!mobile || activeLeaf === 0);
+    nextButton.disabled = currentSpread === spreads.length - 1 && (!mobile || activeLeaf >= pages.length - 1);
+    hydrateSpread((mobile && current) || spread.element);
     fitFieldNotes();
   }
 
   function fitFieldNotes() {
     for (const paragraph of book.querySelectorAll(".species-copy section p")) {
       paragraph.style.removeProperty("font-size");
+      if (narrowReader.matches || paragraph.closest(".guide-page").hidden) continue;
       const label = paragraph.previousElementSibling;
       const section = paragraph.parentElement;
       const style = getComputedStyle(paragraph);
@@ -630,21 +687,46 @@
   new ResizeObserver(fitFieldNotes).observe(book);
   document.fonts.ready.then(fitFieldNotes);
 
-  function goTo(index, direction) {
+  function goTo(index, direction, leaf = 0) {
     const next = Math.max(0, Math.min(spreads.length - 1, index));
-    if (next === currentSpread || shell.dataset.turning === "true") return;
+    if (shell.dataset.turning === "true") return;
+    const nextLeaf = Math.max(0, Math.min(leaves(spreads[next]).length - 1, leaf));
+    if (next === currentSpread || narrowReader.matches) {
+      if (next === currentSpread && nextLeaf === activeLeaf) return;
+      currentSpread = next;
+      activeLeaf = nextLeaf;
+      render();
+      if (narrowReader.matches) window.scrollTo(0, 0);
+      return;
+    }
     const dir = direction || (next > currentSpread ? "next" : "prev");
     const turningPage = captureTurningPage(spreads[currentSpread], dir === "next" ? "right" : "left");
     turningPage.classList.add(dir === "next" ? "to-left" : "to-right");
     flipLayer.replaceChildren(turningPage);
     shell.dataset.turning = "true";
     currentSpread = next;
+    activeLeaf = nextLeaf;
     render();
     requestAnimationFrame(() => requestAnimationFrame(() => turningPage.classList.add("is-turning")));
     window.setTimeout(() => {
       flipLayer.replaceChildren();
       shell.dataset.turning = "false";
     }, 720);
+  }
+
+  function stepPage(offset) {
+    const direction = offset > 0 ? "next" : "prev";
+    if (!narrowReader.matches) {
+      goTo(currentSpread + offset, direction);
+      return;
+    }
+    const nextLeaf = activeLeaf + offset;
+    if (nextLeaf >= 0 && nextLeaf < leaves(spreads[currentSpread]).length) {
+      goTo(currentSpread, direction, nextLeaf);
+      return;
+    }
+    const nextSpread = spreads[currentSpread + offset];
+    if (nextSpread) goTo(currentSpread + offset, direction, offset < 0 ? leaves(nextSpread).length - 1 : 0);
   }
 
   function captureTurningPage(spread, side) {
@@ -794,8 +876,9 @@
   function openDrawer() { drawer.setAttribute("aria-hidden", "false"); scrim.hidden = false; }
   function closeDrawer() { drawer.setAttribute("aria-hidden", "true"); scrim.hidden = true; }
 
-  prevButton.addEventListener("click", () => goTo(currentSpread - 1, "prev"));
-  nextButton.addEventListener("click", () => goTo(currentSpread + 1, "next"));
+  prevButton.addEventListener("click", () => stepPage(-1));
+  nextButton.addEventListener("click", () => stepPage(1));
+  narrowReader.addEventListener("change", render);
   document.querySelector("#openIndex").addEventListener("click", openDrawer);
   document.querySelector("#closeIndex").addEventListener("click", closeDrawer);
   scrim.addEventListener("click", closeDrawer);
@@ -808,18 +891,23 @@
   });
   window.addEventListener("keydown", event => {
     if (photoViewer.open) return;
-    if (event.target instanceof HTMLInputElement && event.key !== "Escape") return;
-    if (event.key === "ArrowRight") goTo(currentSpread + 1, "next");
-    if (event.key === "ArrowLeft") goTo(currentSpread - 1, "prev");
+    if (searchBox.contains(event.target) || event.target instanceof HTMLInputElement) return;
+    if (event.key === "ArrowRight") stepPage(1);
+    if (event.key === "ArrowLeft") stepPage(-1);
     if (event.key === "Escape") closeDrawer();
   });
-  shell.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
-  shell.addEventListener("touchend", event => {
-    if (touchStartX === null) return;
-    const delta = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(delta) > 55) goTo(currentSpread + (delta < 0 ? 1 : -1), delta < 0 ? "next" : "prev");
-    touchStartX = null;
+  shell.addEventListener("touchstart", event => {
+    touchStart = event.touches.length === 1 ? event.changedTouches[0] : null;
   }, { passive: true });
+  shell.addEventListener("touchend", event => {
+    if (!touchStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStart.clientX;
+    const dy = touch.clientY - touchStart.clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > 1.4 * Math.abs(dy)) stepPage(dx < 0 ? 1 : -1);
+    touchStart = null;
+  }, { passive: true });
+  shell.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
 
   buildBook();
 })();

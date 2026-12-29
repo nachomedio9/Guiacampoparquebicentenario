@@ -8,11 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=fotos-33">
+  <link rel="stylesheet" href="styles.css?v=lectura-34">
 </head>
 <body>
   <header class="reader-bar">
     <div class="reader-brand"><b>GUÍA DE CAMPO</b><span>PARQUE DEL BICENTENARIO</span></div>
+    <div class="species-search" id="speciesSearchBox" role="search" aria-label="Buscar en la guía">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="speciesSearch" type="search" aria-label="Buscar una especie por nombre común o científico" placeholder="Buscar una especie" autocomplete="off" aria-controls="speciesSearchResults">
+      <div id="speciesSearchResults" class="species-search-results" aria-live="polite" hidden></div>
+    </div>
     <button class="contents-button" id="openIndex" type="button">CONTENIDO</button>
   </header>
   <main class="magazine-stage">
@@ -31,11 +36,6 @@
   <aside class="drawer" id="indexDrawer" aria-hidden="true">
     <div class="drawer-head"><div><small>GUÍA DE CAMPO</small><h2>CONTENIDO</h2></div><button id="closeIndex" type="button" aria-label="Cerrar">×</button></div>
     <nav id="spreadIndex"></nav>
-    <div class="bird-search">
-      <label for="birdSearch">Buscar un ave</label>
-      <input id="birdSearch" type="search" placeholder="Nombre común o científico" autocomplete="off">
-      <div id="birdSearchResults" aria-live="polite"></div>
-    </div>
     <details class="photo-credits">
       <summary>Créditos fotográficos</summary>
       <p>Pastizal y bosque nativo (foto de referencia): Parque Nacional Campos del Tuyú.</p>
@@ -105,7 +105,12 @@
           </div>
           <p class="taxon-note" hidden></p>
         </div>
-        <div class="species-photo-wrap"><img class="species-photo" alt="" loading="lazy"><button type="button" class="photo-zoom" aria-haspopup="dialog" hidden></button></div>
+        <div class="species-photo-wrap">
+          <img class="species-photo" alt="" loading="lazy">
+          <button type="button" class="photo-zoom" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5m-10-13v6m-3-3h6"/></svg>
+          </button>
+        </div>
       </div>
       <audio preload="none"></audio>
     </article>
@@ -119,6 +124,6 @@
   <script src="reptile-media.js?v=reptiles-11"></script>
   <script src="mammal-media.js?v=mamiferos-12"></script>
   <script src="bird-media.js?v=fotos-33"></script>
-  <script src="app.js?v=fotos-33"></script>
+  <script src="app.js?v=lectura-34"></script>
 </body>
 </html>
