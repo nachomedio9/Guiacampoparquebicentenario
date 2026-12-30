@@ -43,8 +43,8 @@ Object.assign(window.CONSERVATION_STATUS, {
   "Philodryas varia": {
     status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/177438/61320187"
   },
-  "Didelphis albiventris": {
-    status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/40489/197310863"
+  "Didelphis poecilotis": {
+    status: "LC", authority: "SIB, Parques Nacionales", url: "https://sib.gob.ar/especies/didelphis-poecilotis"
   },
   "Lycalopex gymnocerca": {
     status: "LC", authority: "IUCN Red List", url: "https://www.iucnredlist.org/species/6928/85371194"

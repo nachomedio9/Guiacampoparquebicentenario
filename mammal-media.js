@@ -1,5 +1,5 @@
 window.MAMMAL_MEDIA = {
-  "Didelphis albiventris": {
+  "Didelphis poecilotis": {
     "photo": "assets/mamiferos/comadreja-overa.jpg",
     "credits": [
       {

@@ -78,7 +78,7 @@ window.SPECIES = [
   S("reptiles", "Yarará chica", "Bothrops diporus", 60, 100, { compare: "person" }),
 
   // MAMÍFEROS
-  S("mammals", "Comadreja overa", "Didelphis albiventris", null, 70),
+  S("mammals", "Comadreja overa", "Didelphis poecilotis", null, 70),
   S("mammals", "Liebre europea", "Lepus europaeus", 48, 70, {
     origin: "introduced", description: "Especie introducida. Ficha de identificación y distribución local en preparación."
   }),

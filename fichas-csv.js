@@ -115,7 +115,7 @@ window.GUIDE_FIELD_NOTES = {
     "description": "60–100 cm. Víbora venenosa de cuerpo robusto y manchas oscuras laterales. Suele esperar inmóvil a roedores y otras presas pequeñas.",
     "habitat": "Pastizales, bordes de bosques y matorrales chaqueños, además de ambientes rurales del centro y norte argentino."
   },
-  "Didelphis albiventris": {
+  "Didelphis poecilotis": {
     "description": "Unos 70 cm, incluida la cola. Marsupial nocturno, de cara clara con manchas oscuras, orejas claras y cola prensil. Trepa con facilidad.",
     "habitat": "Bosques abiertos, matorrales y bordes de cursos de agua. También usa jardines y otros ambientes urbanos con refugio."
   },
